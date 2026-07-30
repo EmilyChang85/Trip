@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>釜山 5 天 4 夜行程手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2A32;
+    --ink-soft:#4C5B62;
+    --paper:#F7F3E8;
+    --paper-raised:#FFFDF7;
+    --sea:#1F6F86;
+    --sea-deep:#153F4C;
+    --coral:#D9572C;
+    --gold:#DFA83D;
+    --mint:#7FA99B;
+    --line:#DCD4C2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+  .app{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--paper);
+    position:relative;
+  }
+
+  /* ---------- Header ---------- */
+  header.masthead{
+    background:linear-gradient(160deg, var(--sea-deep) 0%, var(--sea) 100%);
+    color:var(--paper-raised);
+    padding:22px 20px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.masthead::after{
+    content:"";
+    position:absolute;
+    right:-30px; top:-30px;
+    width:140px; height:140px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:50%;
+  }
+  header.masthead::before{
+    content:"";
+    position:absolute;
+    right:20px; top:40px;
+    width:70px; height:70px;
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:50%;
+  }
+  .eyebrow{
+    font-family:'Roboto Mono', monospace;
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--gold);
+    text-transform:uppercase;
+    font-weight:700;
+  }
+  h1.trip-title{
+    font-family:'Noto Serif TC', serif;
+    font-weight:900;
+    font-size:26px;
+    margin:6px 0 4px;
+    letter-spacing:1px;
+    position:relative;
+    z-index:1;
+  }
+  .trip-sub{
+    font-size:12.5px;
+    color:#D9E7EA;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- VBP status banner ---------- */
+  .vbp-banner{
+    margin:14px 20px 0;
+    background:rgba(255,255,255,0.08);
+    border:1px dashed rgba(255,255,255,0.35);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:12px;
+    color:#F3EFE2;
+    position:relative;
+    z-index:1;
+    line-height:1.6;
+  }
+  .vbp-banner b{color:var(--gold); font-family:'Roboto Mono',monospace;}
+
+  /* ---------- Ticket tab bar ---------- */
+  nav.tabbar{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:16px 16px 0;
+    scrollbar-width:none;
+  }
+  nav.tabbar::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    width:76px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px 10px 4px 4px;
+    padding:9px 6px 10px;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .tab::after{
+    content:"";
+    position:absolute;
+    bottom:-1px; left:50%;
+    transform:translateX(-50%);
+    width:60%; height:5px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px);
+  }
+  .tab .d-num{
+    font-family:'Roboto Mono', monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    letter-spacing:1px;
+  }
+  .tab .d-date{
+    font-family:'Noto Serif TC', serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink);
+    margin-top:2px;
+  }
+  .tab .d-week{
+    font-size:10px;
+    color:var(--mint);
+    font-weight:500;
+    margin-top:1px;
+  }
+  .tab.active{
+    background:var(--sea-deep);
+    border-color:var(--sea-deep);
+    transform:translateY(-3px);
+    box-shadow:0 6px 14px rgba(21,63,76,0.35);
+  }
+  .tab.active .d-num{color:var(--gold);}
+  .tab.active .d-date{color:#fff;}
+  .tab.active .d-week{color:#BFE0E8;}
+  .tab.active::after{
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 4px, transparent 4px 8px);
+  }
+
+  /* ---------- Day panel ---------- */
+  main.panel{
+    padding:18px 18px 10px;
+  }
+  .day-heading{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:14px;
+    border-bottom:2px solid var(--sea-deep);
+    padding-bottom:8px;
+  }
+  .day-heading .big-num{
+    font-family:'Noto Serif TC', serif;
+    font-weight:900;
+    font-size:34px;
+    color:var(--sea-deep);
+    line-height:1;
+  }
+  .day-heading .headline{
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .day-heading .headline .date-line{
+    font-family:'Roboto Mono', monospace;
+    font-size:11px;
+    color:var(--coral);
+    font-weight:700;
+    display:block;
+    margin-bottom:2px;
+  }
+
+  /* timeline */
+  .timeline{
+    position:relative;
+    padding-left:2px;
+  }
+  .item{
+    display:flex;
+    gap:12px;
+    padding:0 0 18px;
+    position:relative;
+  }
+  .item::before{
+    content:"";
+    position:absolute;
+    left:28px; top:22px; bottom:-2px;
+    width:1px;
+    background:var(--line);
+  }
+  .item:last-child::before{display:none;}
+  .item .time-col{
+    flex:0 0 56px;
+    font-family:'Roboto Mono', monospace;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--sea-deep);
+    padding-top:2px;
+    text-align:right;
+  }
+  .item .dot-col{
+    flex:0 0 14px;
+    display:flex;
+    justify-content:center;
+  }
+  .item .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--sea);
+    margin-top:5px;
+    border:2px solid var(--paper-raised);
+    box-shadow:0 0 0 1px var(--sea);
+  }
+  .item.key .dot{background:var(--coral); box-shadow:0 0 0 1px var(--coral);}
+  .item .content{
+    flex:1;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+  }
+  .item .tag{
+    display:inline-block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    padding:2px 7px;
+    border-radius:20px;
+    margin-bottom:5px;
+    background:rgba(31,111,134,0.1);
+    color:var(--sea-deep);
+  }
+  .item.food .tag{background:rgba(223,168,61,0.18); color:#8A5F14;}
+  .item.transit .tag{background:rgba(127,169,155,0.2); color:#3E6156;}
+  .item.key .tag{background:rgba(217,87,44,0.15); color:var(--coral);}
+  .item .title{
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .item .desc{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .item .note{
+    margin-top:6px;
+    font-size:11.5px;
+    color:var(--coral);
+    background:rgba(217,87,44,0.07);
+    border-left:2px solid var(--coral);
+    padding:5px 8px;
+    border-radius:0 4px 4px 0;
+    line-height:1.55;
+  }
+
+  /* tips tab styling */
+  .tip-section{
+    margin-bottom:18px;
+  }
+  .tip-section h3{
+    font-family:'Noto Serif TC', serif;
+    font-size:15px;
+    color:var(--sea-deep);
+    margin:0 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px dashed var(--line);
+  }
+  .tip-list{
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .tip-list li{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:9px 11px;
+    margin-bottom:8px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .tip-list li b{color:var(--sea-deep);}
+  .tip-list li.warn{border-left:3px solid var(--coral);}
+  .tip-list li.warn b{color:var(--coral);}
+
+  footer{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    padding:20px 20px 6px;
+    font-family:'Roboto Mono', monospace;
+    letter-spacing:0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="masthead">
+    <div class="eyebrow">BUSAN · 釜山自由行</div>
+    <h1 class="trip-title">5 天 4 夜精華行程</h1>
+    <div class="trip-sub">2026 / 08 / 28 ( 五 ) — 09 / 01 ( 二 )　西面 · 甘川洞 · 海雲台</div>
+    <div class="vbp-banner">
+      🎫 <b>Visit Busan Pass</b> 48 小時效期：<b>8/29 14:50</b> 開卡 → <b>8/31 14:50</b> 前刷入即可延續使用
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar"></nav>
+
+  <main class="panel" id="panel"></main>
+
+  <footer>釜山行程手冊 · 建議加入主畫面離線查看</footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    key:"d1", num:"DAY 1", date:"8/28", week:"週五", title:"抵達釜山 → 西面入住 → 暖身烤肉",
+    items:[
+      {t:"15:30–16:30", type:"transit", tag:"抵達", title:"金海國際機場", desc:"入境審查、領取行李。"},
+      {t:"16:30 前", type:"transit", tag:"換錢", title:"機場外換錢所 Money Box", desc:"出境後到 1 樓 Gate 3，過馬路後右轉直走約 150m，看到黃色招牌 Money Box 即達。", note:"💱 建議先在這裡換好現金，再叫車前往飯店。"},
+      {t:"16:30–17:20", type:"transit", tag:"交通", title:"計程車 → 西面棕點商務飯店", desc:"Brown Dot Business Seomyeon（브라운도트 비지니스 서면역점）。"},
+      {t:"18:00 前", type:"food", tag:"預約", title:"Catch Table App 遠端訂位", desc:"建議先申請 Global 版本帳號，預約「83 獬豸（83해치）」西面店。", note:"⚠️ 83 獬豸非常熱門，建議 18:00 準時上線 App 抽號，避免現場久候。"},
+      {t:"18:30–20:30", type:"food", tag:"晚餐", title:"83 獬豸（厚切豬肉）", desc:"有專人代烤，適合抵達第一晚放鬆享用。"},
+      {t:"晚間", type:"", tag:"漫遊", title:"西面商圈散步", desc:"熟悉飯店周邊環境、超商與藥妝店位置。"}
+    ]
+  },
+  {
+    key:"d2", num:"DAY 2", date:"8/29", week:"週六", title:"必吃冷麵 → 滑車與海岸列車 → 鑽石灣夜航",
+    items:[
+      {t:"12:00–13:15", type:"food", tag:"午餐", title:"口碑名氣手作刀削麵", desc:"소문난손칼국수밀면。"},
+      {t:"14:30", type:"", tag:"活動", title:"Skyline Luge 釜山", desc:"스카이라인 루지 부산。"},
+      {t:"14:50", type:"key", tag:"VBP 關鍵", title:"正式刷卡開通 Visit Busan Pass", desc:"效期將持續至 8/31 14:50，務必先開好 App QR Code。"},
+      {t:"17:00–18:30", type:"transit", tag:"海岸列車", title:"海雲台藍線公園 · 海邊列車", desc:"해운대블루라인파크 해변열차，松亭 → 尾浦（單程）。", note:"⚠️ 建議提前 1–2 天於官網預約松亭至尾浦段車次。"},
+      {t:"18:30–20:00", type:"", tag:"留白", title:"尾浦海邊自由活動", desc:"這段是全天唯一空檔，建議在尾浦海邊咖啡廳坐著看海放鬆，不用急著趕路。"},
+      {t:"20:00", type:"key", tag:"預約", title:"鑽石灣遊艇碼頭報到", desc:"다이아몬드베이，20:30 啟航。", note:"⚠️ 需提前致電或透過 App 預約；VBP 使用者現場需補 5,000 韓元附加費。"},
+      {t:"22:15", type:"food", tag:"宵夜（可彈性）", title:"密陽血腸豬肉湯飯 西面店", desc:"밀양순대돼지국밥。若當天想早點休息，這餐可視體力狀況彈性決定是否前往。"}
+    ]
+  },
+  {
+    key:"d3", num:"DAY 3", date:"8/30", week:"週日", title:"甘川洞文化村 → 南浦洞慢遊 → 樂天超市",
+    items:[
+      {t:"11:30–14:00", type:"", tag:"景點", title:"甘川洞文化村", desc:"감천문화마을。", note:"🚕 從西面搭計程車（約 20 分）直達山坡最高處入口，由上往下走最省力。"},
+      {t:"14:30–16:00", type:"food", tag:"午餐", title:"札嘎其市場 · 清蒸帝王蟹", desc:"자갈치시장。"},
+      {t:"16:00–18:00", type:"", tag:"漫遊", title:"BIFF 廣場 · 罐頭市場 · 南浦洞商圈", desc:"비프광장，隨走隨逛，不用趕行程。"},
+      {t:"18:00–19:30", type:"food", tag:"晚餐", title:"成日家盲鰻", desc:"성일집。"},
+      {t:"19:40–21:30", type:"", tag:"採買", title:"樂天超市光復店", desc:"롯데마트 광복점，採買伴手禮，現場辦理退稅。"}
+    ]
+  },
+  {
+    key:"d4", num:"DAY 4", date:"8/31", week:"週一", title:"松島纜車 → Spa Land 汗蒸幕 → 購物最終站",
+    items:[
+      {t:"10:00", type:"food", tag:"早餐", title:"EGG DROP 西面店", desc:"에그드랍。"},
+      {t:"11:50–13:20", type:"", tag:"活動", title:"松島海上水晶纜車", desc:"송도해상케이블카。"},
+      {t:"14:40", type:"key", tag:"VBP 絕對關鍵時限", title:"刷卡進入 Spa Land 汗蒸幕", desc:"스파랜드 신세계센텀시티점。務必在此時間前抵達並刷入，只要進場前有效即可不受時效限制繼續使用設施。", note:"🚕 松島 → Spa Land 車程約 25–30 分，直衝跨海大橋，是趕在時限前入場的關鍵。建議中午沒安排正式午餐時，可在 Spa Land 內用餐＋悠閒休息，把這裡當成全程唯一長休息點。"},
+      {t:"18:10–19:30", type:"food", tag:"晚餐", title:"新世界百貨 9 樓 · 舍利園", desc:"사리원。"},
+      {t:"20:00", type:"", tag:"購物", title:"Olive Young 西面伽倻大路店", desc:"올리브영 서면가야대로점。", note:"💡 持 VBP 至此合作分店購物，向店員出示可確認滿額贈禮或優惠（視現場活動而定）。"},
+      {t:"22:00", type:"food", tag:"外送", title:"炸雞外送 & 打包行李", desc:"回飯店請櫃檯代訂炸雞外送。建議這時就把行李收好，方便隔天一早出發。"}
+    ]
+  },
+  {
+    key:"d5", num:"DAY 5", date:"9/1", week:"週二", title:"賦歸回台",
+    items:[
+      {t:"05:50–06:00", type:"", tag:"起床", title:"起床、簡單整理", desc:"行李若前一晚已收好，這段只需拿隨身物品即可。"},
+      {t:"06:10–06:20", type:"transit", tag:"退房", title:"飯店退房、請櫃檯代叫計程車", desc:""},
+      {t:"06:20–06:50", type:"transit", tag:"交通", title:"出發前往金海機場", desc:"車程約 25–35 分。"},
+      {t:"06:50 左右", type:"transit", tag:"抵達", title:"抵達金海機場", desc:""},
+      {t:"07:00–08:00", type:"key", tag:"報到", title:"報到、安檢、出境", desc:"預留 1 小時處理流程，旺季也有緩衝空間。"},
+      {t:"09:00", type:"key", tag:"起飛", title:"班機起飛，返回台灣", desc:""}
+    ]
+  }
+];
+
+const TIPS = `
+  <div class="tip-section">
+    <h3>📊 VBP 48 小時使用核心邏輯</h3>
+    <ul class="tip-list">
+      <li><b>事前準備：</b>務必先下載 Visit Busan Pass App 並登入，確保隨時能出示 QR Code 換票。</li>
+      <li><b>精準開通：</b>Day 2 下午 14:50 於 Skyline Luge 刷卡換票，即正式啟用效期。</li>
+      <li><b>時效銜接：</b>效期將持續至 Day 4 下午 14:50。</li>
+      <li class="warn"><b>最後衝刺：</b>務必於 Day 4 效期屆滿前（14:40 前）刷進 Spa Land 汗蒸幕，只要在失效前進入，即可不受時效限制繼續使用設施。</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>🚕 交通精算：何時該搭計程車？</h3>
+    <ul class="tip-list">
+      <li><b>西面 → 甘川洞：</b>車程約 20 分，直達山坡頂端，完美避開轉乘與爬坡體力消耗。</li>
+      <li><b>甘川洞 → 南浦洞：</b>距離極近，車資僅約 5,000 韓元，兩人同行比搭公車更划算省時。</li>
+      <li><b>南浦洞 → 鑽石灣：</b>為了確保在 20:00 前準時報到預約好的遊艇，搭車是最保險的選擇。</li>
+      <li class="warn"><b>松島 → Spa Land：</b>最推薦行程！車程約 25–30 分，直衝跨海大橋。這是 Day 4 趕在 14:40 VBP 失效前入場的「續命」關鍵。</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>🚕 叫車 / 計程車 實用韓文</h3>
+    <ul class="tip-list">
+      <li><b>索取收據：</b>下車付款後可以說「<b>혹시 영수증 좀 주세요 감사합니다</b>」（可以給我收據嗎，謝謝），方便回國後對帳或報帳。</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>📜 專家貼心提醒</h3>
+    <ul class="tip-list">
+      <li><b>VBP 限制：</b>釜山通行證僅包含「海岸列車（Coastal Train）」，超人氣的「天空膠囊（Sky Capsule）」需自費且建議提早數週預約。</li>
+      <li><b>Catch Table 抽號：</b>83 獬豸非常熱門，建議 18:00 準時在 App 抽號，以免現場久候。</li>
+      <li><b>預約建議：</b>海岸列車、鑽石灣遊艇在週末及傍晚時段極易客滿，請務必提前預約。</li>
+      <li><b>Olive Young 優惠：</b>務必前往「西面伽倻大路店」，並向店員出示 VBP 以確認當前滿額禮細節。</li>
+    </ul>
+  </div>
+`;
+
+const tabbar = document.getElementById('tabbar');
+const panel = document.getElementById('panel');
+let activeKey = DATA[0].key;
+
+function renderTabs(){
+  tabbar.innerHTML = DATA.map(d => `
+    <div class="tab ${d.key===activeKey?'active':''}" data-key="${d.key}">
+      <div class="d-num">${d.num}</div>
+      <div class="d-date">${d.date}</div>
+      <div class="d-week">${d.week}</div>
+    </div>
+  `).join('') + `
+    <div class="tab ${activeKey==='tips'?'active':''}" data-key="tips">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">📜</div>
+      <div class="d-week">小提醒</div>
+    </div>
+  `;
+  tabbar.querySelectorAll('.tab').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      activeKey = el.dataset.key;
+      renderTabs();
+      renderPanel();
+      el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    });
+  });
+}
+
+function renderPanel(){
+  if(activeKey === 'tips'){
+    panel.innerHTML = TIPS;
+    return;
+  }
+  const day = DATA.find(d=>d.key===activeKey);
+  panel.innerHTML = `
+    <div class="day-heading">
+      <div class="big-num">${day.num.split(' ')[1]}</div>
+      <div class="headline">
+        <span class="date-line">${day.date}（${day.week}）</span>
+        ${day.title}
+      </div>
+    </div>
+    <div class="timeline">
+      ${day.items.map(it => `
+        <div class="item ${it.type}">
+          <div class="time-col">${it.t}</div>
+          <div class="dot-col"><div class="dot"></div></div>
+          <div class="content">
+            ${it.tag ? `<span class="tag">${it.tag}</span>` : ''}
+            <div class="title">${it.title}</div>
+            ${it.desc ? `<div class="desc">${it.desc}</div>` : ''}
+            ${it.note ? `<div class="note">${it.note}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+renderTabs();
+renderPanel();
+</script>
+</body>
+</html>
