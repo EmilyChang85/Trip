@@ -267,6 +267,25 @@
     color:var(--ink-soft);
     line-height:1.6;
   }
+  .item .maplink{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    color:var(--sea-deep);
+    background:rgba(31,111,134,0.09);
+    border:1px solid rgba(31,111,134,0.25);
+    padding:3px 9px;
+    border-radius:20px;
+    text-decoration:none;
+    margin-top:4px;
+    margin-right:6px;
+  }
+  .item .maplink:active{background:rgba(31,111,134,0.2);}
+  .item .maplink.booking{
+    color:var(--coral);
+    background:rgba(217,87,44,0.09);
+    border-color:rgba(217,87,44,0.3);
+  }
   .item .note{
     margin-top:6px;
     font-size:11.5px;
@@ -342,44 +361,44 @@ const DATA = [
   {
     key:"d1", num:"DAY 1", date:"8/28", week:"週五", title:"抵達釜山 → 西面入住 → 暖身烤肉",
     items:[
-      {t:"15:30–16:30", type:"transit", tag:"抵達", title:"金海國際機場", desc:"入境審查、領取行李。"},
+      {t:"15:30–16:30", type:"transit", tag:"抵達", title:"金海國際機場", desc:"入境審查、領取行李。", map:"김해국제공항"},
       {t:"16:30 前", type:"transit", tag:"換錢", title:"機場外換錢所 Money Box", desc:"出境後到 1 樓 Gate 3，過馬路後右轉直走約 150m，看到黃色招牌 Money Box 即達。", note:"💱 建議先在這裡換好現金，再叫車前往飯店。"},
-      {t:"16:30–17:20", type:"transit", tag:"交通", title:"計程車 → 西面棕點商務飯店", desc:"Brown Dot Business Seomyeon（브라운도트 비지니스 서면역점）。"},
-      {t:"18:00 前", type:"food", tag:"預約", title:"Catch Table App 遠端訂位", desc:"建議先申請 Global 版本帳號，預約「83 獬豸（83해치）」西面店。", note:"⚠️ 83 獬豸非常熱門，建議 18:00 準時上線 App 抽號，避免現場久候。"},
-      {t:"18:30–20:30", type:"food", tag:"晚餐", title:"83 獬豸（厚切豬肉）", desc:"有專人代烤，適合抵達第一晚放鬆享用。"},
+      {t:"16:30–17:20", type:"transit", tag:"交通", title:"計程車 → 西面棕點商務飯店", desc:"Brown Dot Business Seomyeon（브라운도트 비지니스 서면역점）。", map:"브라운도트 비지니스 서면역점", booking:"https://mail.google.com/mail/u/0/?tab=rm&ogbl#label/%E6%A9%9F%E7%A5%A8%2F%E8%A8%82%E6%88%BF/FMfcgzQhVWsqmrpVJqSxxkbdgVLbVQrR"},
+      {t:"18:00 前", type:"food", tag:"預約", title:"Catch Table App 遠端訂位", desc:"建議先申請 Global 版本帳號，預約「83 獬豸（83해치）」西面店。", note:"⚠️ 83 獬豸非常熱門，建議 18:00 準時上線 App 抽號，避免現場久候。", map:"83해치 서면점"},
+      {t:"18:30–20:30", type:"food", tag:"晚餐", title:"83 獬豸（厚切豬肉）", desc:"有專人代烤，適合抵達第一晚放鬆享用。", map:"83해치 서면점"},
       {t:"晚間", type:"", tag:"漫遊", title:"西面商圈散步", desc:"熟悉飯店周邊環境、超商與藥妝店位置。"}
     ]
   },
   {
     key:"d2", num:"DAY 2", date:"8/29", week:"週六", title:"必吃冷麵 → 滑車與海岸列車 → 鑽石灣夜航",
     items:[
-      {t:"12:00–13:15", type:"food", tag:"午餐", title:"口碑名氣手作刀削麵", desc:"소문난손칼국수밀면。"},
-      {t:"14:30", type:"", tag:"活動", title:"Skyline Luge 釜山", desc:"스카이라인 루지 부산。"},
+      {t:"12:00–13:15", type:"food", tag:"午餐", title:"口碑名氣手作刀削麵", desc:"소문난손칼국수밀면。", map:"소문난손칼국수밀면"},
+      {t:"14:30", type:"", tag:"活動", title:"Skyline Luge 釜山", desc:"스카이라인 루지 부산。", map:"스카이라인 루지 부산"},
       {t:"14:50", type:"key", tag:"VBP 關鍵", title:"正式刷卡開通 Visit Busan Pass", desc:"效期將持續至 8/31 14:50，務必先開好 App QR Code。"},
-      {t:"17:00–18:30", type:"transit", tag:"海岸列車", title:"海雲台藍線公園 · 海邊列車", desc:"해운대블루라인파크 해변열차，松亭 → 尾浦（單程）。", note:"⚠️ 建議提前 1–2 天於官網預約松亭至尾浦段車次。"},
+      {t:"17:00–18:30", type:"transit", tag:"海岸列車", title:"海雲台藍線公園 · 海邊列車", desc:"해운대블루라인파크 해변열차，松亭 → 尾浦（單程）。", note:"⚠️ 建議提前 1–2 天於官網預約松亭至尾浦段車次。", map:"해운대블루라인파크"},
       {t:"18:30–20:00", type:"", tag:"留白", title:"尾浦海邊自由活動", desc:"這段是全天唯一空檔，建議在尾浦海邊咖啡廳坐著看海放鬆，不用急著趕路。"},
-      {t:"20:00", type:"key", tag:"預約", title:"鑽石灣遊艇碼頭報到", desc:"다이아몬드베이，20:30 啟航。", note:"⚠️ 需提前致電或透過 App 預約；VBP 使用者現場需補 5,000 韓元附加費。"},
-      {t:"22:15", type:"food", tag:"宵夜（可彈性）", title:"密陽血腸豬肉湯飯 西面店", desc:"밀양순대돼지국밥。若當天想早點休息，這餐可視體力狀況彈性決定是否前往。"}
+      {t:"20:00", type:"key", tag:"預約", title:"鑽石灣遊艇碼頭報到", desc:"다이아몬드베이，20:30 啟航。", note:"⚠️ 需提前致電或透過 App 預約；VBP 使用者現場需補 5,000 韓元附加費。", map:"다이아몬드베이 요트"},
+      {t:"22:15", type:"food", tag:"宵夜（可彈性）", title:"密陽血腸豬肉湯飯 西面店", desc:"밀양순대돼지국밥。若當天想早點休息，這餐可視體力狀況彈性決定是否前往。", map:"밀양순대돼지국밥 서면점"}
     ]
   },
   {
     key:"d3", num:"DAY 3", date:"8/30", week:"週日", title:"甘川洞文化村 → 南浦洞慢遊 → 樂天超市",
     items:[
-      {t:"11:30–14:00", type:"", tag:"景點", title:"甘川洞文化村", desc:"감천문화마을。", note:"🚕 從西面搭計程車（約 20 分）直達山坡最高處入口，由上往下走最省力。"},
-      {t:"14:30–16:00", type:"food", tag:"午餐", title:"札嘎其市場 · 清蒸帝王蟹", desc:"자갈치시장。"},
-      {t:"16:00–18:00", type:"", tag:"漫遊", title:"BIFF 廣場 · 罐頭市場 · 南浦洞商圈", desc:"비프광장，隨走隨逛，不用趕行程。"},
-      {t:"18:00–19:30", type:"food", tag:"晚餐", title:"成日家盲鰻", desc:"성일집。"},
-      {t:"19:40–21:30", type:"", tag:"採買", title:"樂天超市光復店", desc:"롯데마트 광복점，採買伴手禮，現場辦理退稅。"}
+      {t:"11:30–14:00", type:"", tag:"景點", title:"甘川洞文化村", desc:"감천문화마을。", note:"🚕 從西面搭計程車（約 20 分）直達山坡最高處入口，由上往下走最省力。", map:"감천문화마을"},
+      {t:"14:30–16:00", type:"food", tag:"午餐", title:"札嘎其市場 · 清蒸帝王蟹", desc:"자갈치시장。", map:"자갈치시장"},
+      {t:"16:00–18:00", type:"", tag:"漫遊", title:"BIFF 廣場 · 罐頭市場 · 南浦洞商圈", desc:"비프광장，隨走隨逛，不用趕行程。", map:"비프광장"},
+      {t:"18:00–19:30", type:"food", tag:"晚餐", title:"成日家盲鰻", desc:"성일집。", map:"성일집"},
+      {t:"19:40–21:30", type:"", tag:"採買", title:"樂天超市光復店", desc:"롯데마트 광복점，採買伴手禮，現場辦理退稅。", map:"롯데마트 광복점"}
     ]
   },
   {
     key:"d4", num:"DAY 4", date:"8/31", week:"週一", title:"松島纜車 → Spa Land 汗蒸幕 → 購物最終站",
     items:[
-      {t:"10:00", type:"food", tag:"早餐", title:"EGG DROP 西面店", desc:"에그드랍。"},
-      {t:"11:50–13:20", type:"", tag:"活動", title:"松島海上水晶纜車", desc:"송도해상케이블카。"},
-      {t:"14:40", type:"key", tag:"VBP 絕對關鍵時限", title:"刷卡進入 Spa Land 汗蒸幕", desc:"스파랜드 신세계센텀시티점。務必在此時間前抵達並刷入，只要進場前有效即可不受時效限制繼續使用設施。", note:"🚕 松島 → Spa Land 車程約 25–30 分，直衝跨海大橋，是趕在時限前入場的關鍵。建議中午沒安排正式午餐時，可在 Spa Land 內用餐＋悠閒休息，把這裡當成全程唯一長休息點。"},
-      {t:"18:10–19:30", type:"food", tag:"晚餐", title:"新世界百貨 9 樓 · 舍利園", desc:"사리원。"},
-      {t:"20:00", type:"", tag:"購物", title:"Olive Young 西面伽倻大路店", desc:"올리브영 서면가야대로점。", note:"💡 持 VBP 至此合作分店購物，向店員出示可確認滿額贈禮或優惠（視現場活動而定）。"},
+      {t:"10:00", type:"food", tag:"早餐", title:"EGG DROP 西面店", desc:"에그드랍。", map:"에그드랍 서면점"},
+      {t:"11:50–13:20", type:"", tag:"活動", title:"松島海上水晶纜車", desc:"송도해상케이블카。", map:"송도해상케이블카"},
+      {t:"14:40", type:"key", tag:"VBP 絕對關鍵時限", title:"刷卡進入 Spa Land 汗蒸幕", desc:"스파랜드 신세계센텀시티점。務必在此時間前抵達並刷入，只要進場前有效即可不受時效限制繼續使用設施。", note:"🚕 松島 → Spa Land 車程約 25–30 分，直衝跨海大橋，是趕在時限前入場的關鍵。建議中午沒安排正式午餐時，可在 Spa Land 內用餐＋悠閒休息，把這裡當成全程唯一長休息點。", map:"스파랜드 신세계센텀시티점"},
+      {t:"18:10–19:30", type:"food", tag:"晚餐", title:"新世界百貨 9 樓 · 舍利園", desc:"사리원。", map:"사리원 신세계센텀시티점"},
+      {t:"20:00", type:"", tag:"購物", title:"Olive Young 西面伽倻大路店", desc:"올리브영 서면가야대로점。", note:"💡 持 VBP 至此合作分店購物，向店員出示可確認滿額贈禮或優惠（視現場活動而定）。", map:"올리브영 서면가야대로점"},
       {t:"22:00", type:"food", tag:"外送", title:"炸雞外送 & 打包行李", desc:"回飯店請櫃檯代訂炸雞外送。建議這時就把行李收好，方便隔天一早出發。"}
     ]
   },
@@ -387,14 +406,18 @@ const DATA = [
     key:"d5", num:"DAY 5", date:"9/1", week:"週二", title:"賦歸回台",
     items:[
       {t:"05:50–06:00", type:"", tag:"起床", title:"起床、簡單整理", desc:"行李若前一晚已收好，這段只需拿隨身物品即可。"},
-      {t:"06:10–06:20", type:"transit", tag:"退房", title:"飯店退房、請櫃檯代叫計程車", desc:""},
+      {t:"06:10–06:20", type:"transit", tag:"退房", title:"飯店退房、請櫃檯代叫計程車", desc:"", map:"브라운도트 비지니스 서면역점"},
       {t:"06:20–06:50", type:"transit", tag:"交通", title:"出發前往金海機場", desc:"車程約 25–35 分。"},
-      {t:"06:50 左右", type:"transit", tag:"抵達", title:"抵達金海機場", desc:""},
+      {t:"06:50 左右", type:"transit", tag:"抵達", title:"抵達金海機場", desc:"", map:"김해국제공항"},
       {t:"07:00–08:00", type:"key", tag:"報到", title:"報到、安檢、出境", desc:"預留 1 小時處理流程，旺季也有緩衝空間。"},
       {t:"09:00", type:"key", tag:"起飛", title:"班機起飛，返回台灣", desc:""}
     ]
   }
 ];
+
+function naverLink(name){
+  return "https://map.naver.com/p/search/" + encodeURIComponent(name);
+}
 
 const TIPS = `
   <div class="tip-section">
@@ -483,6 +506,8 @@ function renderPanel(){
             ${it.tag ? `<span class="tag">${it.tag}</span>` : ''}
             <div class="title">${it.title}</div>
             ${it.desc ? `<div class="desc">${it.desc}</div>` : ''}
+            ${it.map ? `<a class="maplink" href="${naverLink(it.map)}" target="_blank" rel="noopener">📍 Naver Map</a>` : ''}
+            ${it.booking ? `<a class="maplink booking" href="${it.booking}" target="_blank" rel="noopener">✉️ 訂房確認信</a>` : ''}
             ${it.note ? `<div class="note">${it.note}</div>` : ''}
           </div>
         </div>
