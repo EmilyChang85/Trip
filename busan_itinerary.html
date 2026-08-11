@@ -326,6 +326,23 @@
   .tip-list li b{color:var(--sea-deep);}
   .tip-list li.warn{border-left:3px solid var(--coral);}
   .tip-list li.warn b{color:var(--coral);}
+  .product-card{
+    display:flex; align-items:center; gap:12px;
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:8px; padding:10px 12px; margin-bottom:8px;
+    color:inherit; cursor:pointer;
+  }
+  .product-card:active{background:rgba(31,111,134,0.08);}
+  .product-icon{
+    flex:0 0 44px; height:44px; border-radius:8px;
+    background:rgba(31,111,134,0.1); color:var(--sea-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+  }
+  .product-info{flex:1;}
+  .product-info .p-name{font-weight:700; font-size:13.5px; color:var(--ink);}
+  .product-info .p-kr{font-size:11.5px; color:var(--mint); margin-top:1px;}
+  .product-info .p-price{font-size:12px; color:var(--coral); font-weight:700; margin-top:3px;}
 
   footer{
     text-align:center;
@@ -362,7 +379,7 @@ const DATA = [
     key:"d1", num:"DAY 1", date:"8/28", week:"週五", title:"抵達釜山 → 西面入住 → 暖身烤肉",
     items:[
       {t:"15:30–16:30", type:"transit", tag:"抵達", title:"金海國際機場", desc:"入境審查、領取行李。", map:"김해국제공항"},
-      {t:"16:30 前", type:"key", tag:"VBP 換卡", title:"旅遊諮詢處 Tourist Information Center", desc:"國際線入境大廳 1 樓，非常顯眼好找，可換取釜山通行證實體卡。", note:"🚨 營業時間 10:00–17:00（中午 12:00–13:00 休息），17:00 後就換不到了！抵達到領完行李約 16:30，等於只剩約 30 分鐘緩衝，建議一領完行李立刻優先前往，換完卡再處理換錢與叫車。"},
+      {t:"16:30 前", type:"key", tag:"VBP 換卡", title:"旅遊諮詢處 Tourist Information Center", desc:"國際線入境大廳 1 樓，非常顯眼好找，出示 App 裡的 QR Code 兌換釜山通行證實體卡。", note:"🚨 營業時間 10:00–17:00（中午 12:00–13:00 休息），17:00 後就換不到了！抵達到領完行李約 16:30，等於只剩約 30 分鐘緩衝，建議一領完行李立刻優先前往，換完卡再處理換錢與叫車。💡 pass1.png / pass2.png 這兩張 QR Code 就是拿來這裡兌換實體卡用的，換到卡之後之後的行程都是刷實體卡，不用再出示 QR Code。"},
       {t:"16:30 前", type:"transit", tag:"換錢", title:"機場外換錢所 Money Box", desc:"出境後到 1 樓 Gate 3，過馬路後右轉直走約 150m，看到黃色招牌 Money Box 即達。", note:"💱 建議先在這裡換好現金，再叫車前往飯店。"},
       {t:"16:30–17:20", type:"transit", tag:"🚕 計程車 ₩15,800", title:"計程車 → 西面棕點商務飯店", desc:"Brown Dot Business Seomyeon（브라운도트 비지니스 서면역점）。32 分鐘、15km。", note:"🚇 地鐵替代方案：₩2,100×2，搭到부암역（釜山2號線）6號出口（有電梯），走路 8 分鐘到飯店。但剛下飛機行李多，建議還是搭計程車省力。", map:"브라운도트 비지니스 서면역점", route:{from:"김해공항", to:"서면_호텔"}},
       {t:"17:20–18:00", type:"key", tag:"辦卡", title:"樂天百貨西面本店 領取樂天觀光會員卡", desc:"롯데백화점 부산본점，與西面地鐵站直接連通，走路就到。領取含 T-money 交通卡功能的樂天觀光會員卡。", note:"🎫 位置：1 樓退稅櫃檯（Saint Laurent 附近）。建議 11:00–19:00 之間辦理，避開開門/打烊人潮。記得帶護照，填簡單資料＋Email 驗證即可領取。", map:"롯데백화점 부산본점"},
@@ -381,9 +398,10 @@ const DATA = [
       {t:"14:50", type:"key", tag:"VBP 關鍵", title:"正式刷卡開通 Visit Busan Pass", desc:"效期將持續至 8/31 14:50，務必先開好 App QR Code。"},
       {t:"約 16:30", type:"transit", tag:"🚕 計程車 ₩5,200", title:"Skyline Luge → 松亭站", desc:"7 分鐘、2.6km。", route:{from:"루지", to:"송정역"}},
       {t:"17:00–18:30", type:"key", tag:"🎫 VBP 合作景點", title:"海雲台藍線公園 · 海邊列車", desc:"해운대블루라인파크 해변열차，松亭 → 尾浦（單程）。", note:"⚠️ 建議提前 1–2 天於官網預約松亭至尾浦段車次。🎫 出示 App QR Code 至櫃檯兌換乘車票券。", map:"해운대블루라인파크"},
-      {t:"18:30–19:30", type:"", tag:"留白", title:"尾浦海邊自由活動", desc:"這段是全天唯一空檔，建議在尾浦海邊咖啡廳坐著看海放鬆，不用急著趕路。"},
-      {t:"約 19:30", type:"transit", tag:"🚕 計程車 ₩15,900", title:"尾浦 → 鑽石灣遊艇", desc:"含過路費 ₩1,000，28 分鐘、15km。有預約時間，不冒塞車風險，建議直接叫車。", route:{from:"미포", to:"다이아몬드베이"}},
-      {t:"20:00", type:"key", tag:"🎫 VBP 合作景點", title:"鑽石灣遊艇碼頭報到", desc:"다이아몬드베이，20:30 啟航。中文地址：釜山南區盆浦路 101／韓文地址：부산광역시 남구 분포로 101。搭船處確切位置：位於馬路對面靠碼頭一側。電話：0507-1316-0033。", note:"⚠️ 需提前致電或透過 App 預約；VBP 使用者現場需補 5,000 韓元附加費。⚠️ Naver Map 定位地點跟實際登船處會有落差，請依「馬路對面靠碼頭一側」找路。", mapUrl:"https://naver.me/GrqCFoQT", website:"http://diamond.tims.kr"},
+      {t:"約 18:20", type:"transit", tag:"🚕/🚶 尾浦 → 豬腳店", title:"尾浦 → 해운족발", desc:"距離很近，走路約 10 分或直接叫車也很快。", route:{from:"미포", to:"해운족발"}},
+      {t:"18:30–19:30", type:"food", tag:"晚餐", title:"해운족발 해운대본점（海雲豬腳）", desc:"位於海雲台達맞이길附近，離尾浦不遠。招牌豬腳、辣味不豬腳、菜包肉。", note:"🐷 Day 2 原本沒排正式晚餐，這段空檔剛好補上，吃完接著去鑽石灣遊艇。", map:"해운족발 해운대본점"},
+      {t:"約 19:30", type:"transit", tag:"🚕 計程車 ₩12,700", title:"豬腳店 → 鑽石灣遊艇", desc:"含過路費 ₩1,000，24 分鐘、11km。有預約時間，不冒塞車風險，建議直接叫車。", route:{from:"해운족발", to:"다이아몬드베이"}},
+      {t:"20:00", type:"key", tag:"🎫 VBP 合作景點", title:"鑽石灣遊艇碼頭報到", desc:"다이아몬드베이，20:30 啟航。中文地址：釜山南區盆浦路 101／韓文地址：부산광역시 남구 분포로 101。搭船處確切位置：位於馬路對面靠碼頭一側。電話：0507-1316-0033。", note:"⚠️ 需提前致電或透過 App 預約；VBP 使用者現場需補 5,000 韓元附加費。⚠️ Naver Map 定位地點跟實際登船處會有落差，請依「馬路對面靠碼頭一側」找路。🌊 純粹看夜景行程，晚上海上風大會搖，記得帶暈船藥、外套保暖。", mapUrl:"https://naver.me/GrqCFoQT", website:"http://diamond.tims.kr"},
       {t:"約 21:45", type:"transit", tag:"🚇 步行+地鐵 ₩3,200", title:"鑽石灣 → 西面", desc:"步行 23 分鐘到南川口站（2號線）2號出口，搭地鐵 13 分鐘到西面站（₩1,600×2）。晚上不趕時間，不塞車，比叫車更划算。"},
       {t:"22:15", type:"food", tag:"宵夜（可彈性）", title:"密陽血腸豬肉湯飯 西面店", desc:"밀양순대돼지국밥。若當天想早點休息，這餐可視體力狀況彈性決定是否前往。", map:"밀양순대돼지국밥 서면점"}
     ]
@@ -394,11 +412,12 @@ const DATA = [
       {t:"10:00", type:"food", tag:"早餐", title:"EGG DROP 西面店", desc:"에그드랍。", map:"에그드랍 서면점"},
       {t:"約 11:10", type:"transit", tag:"🚕 計程車 ₩13,500", title:"西面 → 松島纜車", desc:"36 分鐘、12km。", route:{from:"서면역", to:"송도케이블카"}},
       {t:"11:50–13:20", type:"key", tag:"🎫 VBP 合作景點", title:"松島海上水晶纜車", desc:"송도해상케이블카。", note:"🎫 出示 App QR Code 至櫃檯兌換搭乘票券（VBP 需每個景點各自兌換票券，不是直接刷卡入場）。", map:"송도해상케이블카"},
+      {t:"順遊", type:"food", tag:"小吃", title:"松島天空公園站 小吃攤", desc:"纜車終點站出口有傳統韓式小吃攤，賣熱狗、炒年糕、魚糕、烤魷魚等。", note:"🌭 順路吃個熱狗當點心，不用特地繞路。", map:"송도스카이파크"},
       {t:"約 13:25", type:"transit", tag:"🚕 計程車 ₩10,500", title:"松島 → ARTE MUSEUM", desc:"23 分鐘、8km。", route:{from:"송도케이블카", to:"아르떼"}},
       {t:"約 13:50–15:00", type:"key", tag:"🎫 VBP 合作景點", title:"ARTE MUSEUM BUSAN", desc:"아르떼뮤지엄 부산，位於影島區海洋路247番街29號，媒體藝術沉浸展，參觀約需 1 小時。營業每日 10:00–20:00，最後入場 19:00。", note:"🎫 記得出示 App QR Code 核實 VBP 優惠內容（免費或折扣）。這天沒有效期壓力，時間充裕。", map:"아르떼뮤지엄 부산"},
       {t:"約 15:00", type:"transit", tag:"🚕 計程車 ₩20,100", title:"ARTE MUSEUM → Spa Land", desc:"含過路費 ₩2,400，24 分鐘、19km。", route:{from:"아르떼", to:"스파랜드"}},
       {t:"約 15:30 起", type:"key", tag:"🎫 VBP 合作景點", title:"Spa Land 汗蒸幕", desc:"스파랜드 신세계센텀시티점。刷入後即可不受時效限制悠閒使用設施。", note:"🎉 離 8/31 14:50 效期截止還有一整天以上緩衝，不用趕時間，放心久待放鬆。", map:"스파랜드 신세계센텀시티점"},
-      {t:"18:10–19:30", type:"food", tag:"晚餐", title:"新世界百貨 9 樓 · 舍利園", desc:"사리원，就在 Spa Land 同一棟樓，不用移動。", map:"사리원 신세계센텀시티점"},
+      {t:"18:10–19:30", type:"food", tag:"晚餐", title:"新世界百貨 9 樓 · 舍利園", desc:"사리원，就在 Spa Land 同一棟樓，不用移動。", note:"🚶 不用訂位，現場隨機應變。", map:"사리원 신세계센텀시티점"},
       {t:"約 19:40", type:"transit", tag:"🚇 地鐵 ₩3,600", title:"Centum City → 西面", desc:"地鐵 2 號線，14 站、26 分鐘（₩1,800×2）。站內直接連接百貨，不塞車、不用花計程車錢。"},
       {t:"20:00", type:"", tag:"購物", title:"Olive Young 西面伽倻大路店", desc:"올리브영 서면가야대로점。", note:"💡 持 VBP 至此合作分店購物，向店員出示可確認滿額贈禮或優惠（視現場活動而定）。", map:"올리브영 서면가야대로점"},
       {t:"22:00", type:"food", tag:"外送", title:"炸雞外送", desc:"回飯店請櫃檯代訂炸雞外送，放鬆享用。"}
@@ -412,9 +431,9 @@ const DATA = [
       {t:"順遊", type:"key", tag:"🎫 VBP 合作景點", title:"움직이는 사진상점（手翻書體驗）", desc:"位於甘川2路170-1。拍攝 8 秒動態影片，製成專屬翻頁動畫書（플립북），提供免費服裝道具租借，約 5 分鐘現場出圖。", note:"🎫 出示 App QR Code 兌換體驗券。", map:"움직이는 사진상점 감천문화마을"},
       {t:"順遊", type:"food", tag:"甜點/伴手禮", title:"Bada Sand（바다샌드）", desc:"甘川洞人氣手工餅乾，奶油／巧克力／起司三種口味可自由組裝成綜合禮盒（買三種自組成 3 盒綜合）。", note:"💬 私心推薦：奶油口味最好吃！", map:"바다샌드 감천문화마을"},
       {t:"約 14:18", type:"transit", tag:"🚕 計程車 ₩6,000", title:"甘川洞 → 札嘎其市場", desc:"12 分鐘、2.7km。超便宜，跨區下坡直接叫車最省事。", route:{from:"감천", to:"자갈치"}},
-      {t:"14:30–16:00", type:"food", tag:"午餐", title:"札嘎其市場 · 清蒸帝王蟹", desc:"자갈치시장。", map:"자갈치시장"},
+      {t:"14:30–16:00", type:"food", tag:"午餐", title:"札嘎其市場 · 清蒸帝王蟹", desc:"자갈치시장。", note:"🚶 不用訂位，現場隨機應變。", map:"자갈치시장"},
       {t:"16:00–18:00", type:"", tag:"漫遊", title:"BIFF 廣場 · 罐頭市場 · 南浦洞商圈", desc:"비프광장，隨走隨逛，不用趕行程。", map:"비프광장"},
-      {t:"18:00–19:30", type:"food", tag:"晚餐", title:"成日家盲鰻", desc:"성일집。", map:"성일집"},
+      {t:"18:00–19:30", type:"food", tag:"晚餐", title:"成日家盲鰻", desc:"성일집。", note:"🚶 不用訂位，現場隨機應變。", map:"성일집"},
       {t:"19:40–21:30", type:"", tag:"採買", title:"樂天超市光復店", desc:"롯데마트 광복점，採買伴手禮，現場辦理退稅。", map:"롯데마트 광복점"},
       {t:"21:30 後", type:"key", tag:"打包提醒", title:"回飯店打包行李", desc:"明天（Day 5）一早就要退房出發，建議今晚先把行李收好，隔天只需拿隨身物品即可。"}
     ]
@@ -442,6 +461,7 @@ const COORDS = {
   "루지": {lat:35.1940567, lng:129.2186386, name:"스카이라인 루지 부산"},
   "송정역": {lat:35.187583, lng:129.202405, name:"송정역"},
   "미포": {lat:35.158284, lng:129.1727672, name:"미포"},
+  "해운족발": {lat:35.1637933, lng:129.1639527, name:"해운족발 해운대본점"},
   "다이아몬드베이": {lat:35.1327702, lng:129.1166164, name:"다이아몬드베이"},
   "송도케이블카": {lat:35.0763876, lng:129.0236199, name:"송도해상케이블카"},
   "아르떼": {lat:35.0870682, lng:129.076373, name:"아르떼뮤지엄 부산"},
@@ -477,7 +497,7 @@ const TIPS = `
       <li><b>金海機場 → 飯店：</b>🚕 ₩15,800，32分/15km。有行李建議搭計程車，地鐵替代方案 ₩2,100×2＋走8分鐘。</li>
       <li><b>西面 → Skyline Luge：</b>🚕 ₩22,900（含過路費），37分/23km。</li>
       <li><b>Skyline Luge → 松亭站：</b>🚕 ₩5,200，7分/2.6km。太便宜不值得等公車。</li>
-      <li><b>尾浦 → 鑽石灣遊艇：</b>🚕 ₩15,900（含過路費），28分/15km。有預約時間，不冒塞車風險。</li>
+      <li><b>豬腳店 → 鑽石灣遊艇：</b>🚕 ₩12,700（含過路費），24分/11km。有預約時間，不冒塞車風險。</li>
       <li><b>鑽石灣 → 西面：</b>🚇 步行23分＋地鐵13分（₩1,600×2）。晚上不趕時間，比叫車划算。</li>
       <li><b>西面 → 松島纜車：</b>🚕 ₩13,500，36分/12km。</li>
       <li><b>松島 → ARTE MUSEUM：</b>🚕 ₩10,500，23分/8km。影島轉乘麻煩，搭車最省事。</li>
@@ -487,7 +507,7 @@ const TIPS = `
       <li><b>甘川洞 → 札嘎其市場：</b>🚕 ₩6,000，12分/2.7km。超便宜下坡跨區。</li>
       <li><b>南浦洞（札嘎其/BIFF/樂天百貨/超市）：</b>🚶 步行即可，範圍集中。</li>
       <li><b>飯店 → 金海機場：</b>🚕 ₩14,300，24分/15km。</li>
-      <li class="warn"><b>計程車總花費約 ₩136,600</b>（不含地鐵段），兩人分攤約每人 ₩68,300（依匯率約新台幣 1,500 元）。省下大量轉乘、步行與等車時間，這筆錢值得。</li>
+      <li class="warn"><b>計程車總花費約 ₩133,400</b>（不含地鐵段），兩人分攤約每人 ₩66,700（依匯率約新台幣 1,470 元）。省下大量轉乘、步行與等車時間，這筆錢值得。</li>
     </ul>
   </div>
   <div class="tip-section">
@@ -503,6 +523,207 @@ const TIPS = `
       <li><b>Catch Table 抽號：</b>83 獬豸非常熱門，建議 18:00 準時在 App 抽號，以免現場久候。</li>
       <li><b>預約建議：</b>海岸列車、鑽石灣遊艇在週末及傍晚時段極易客滿，請務必提前預約。</li>
       <li><b>Olive Young 優惠：</b>務必前往「西面伽倻大路店」，並向店員出示 VBP 以確認當前滿額禮細節。</li>
+    </ul>
+  </div>
+`;
+
+const PHARMACY = `
+  <div class="tip-section">
+    <h3>💊 藥局購買清單</h3>
+    <a class="product-card" href="https://korepharm.com/products/aclean-gel-20g" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🩹</div>
+      <div class="product-info">
+        <div class="p-name">Aclean（애크린 겔）</div>
+        <div class="p-kr">粉刺、白頭專用 · 建議 20g · 🔗 korepharm.com</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://korepharm.com/products/acnon-cream" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🔴</div>
+      <div class="product-info">
+        <div class="p-name">Acnon（애크논 크림）</div>
+        <div class="p-kr">紅腫痘、發炎痘專用 · 13g / 15g · 🔗 korepharm.com</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://mirpharma.net/en/products/%EC%8A%A4%EC%B9%B4%ED%9E%90%EA%B3%A8%EB%93%9C-20g-surgery-scars" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">✨</div>
+      <div class="product-info">
+        <div class="p-name">Scar Heal Gold（스카힐골드 겔）</div>
+        <div class="p-kr">紅痘印、痘疤修復 · 建議 10g 或 20g · 🔗 mirpharma.net</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://mirpharma.net/en/products/%EB%A9%9C%EB%9D%BC%ED%86%A0%EB%8B%9D%ED%81%AC%EB%A6%BC-melatoning-cream" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🟤</div>
+      <div class="product-info">
+        <div class="p-name">Melatoning（멜라토닝 크림）</div>
+        <div class="p-kr">黑痘印、色素沉澱 · 🔗 mirpharma.net</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://mirpharma.net/en/products/rejuall" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💧</div>
+      <div class="product-info">
+        <div class="p-name">Reju-All PDRN Cream（리쥬올 PDRN 크림）</div>
+        <div class="p-kr">修復＋保濕 · 20g · 🔗 mirpharma.net</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://korepharm.com/products/antiphlamine-lotion" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💆</div>
+      <div class="product-info">
+        <div class="p-name">Antiphlamine S Lotion（안티푸라민 에스 로션）</div>
+        <div class="p-kr">肌肉酸痛，乳液型 · 官網為 300ml，你要的 100ml 建議店內確認 · 🔗 korepharm.com</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>📍 建議藥局</h3>
+    <ul class="tip-list">
+      <li><b>서면다정약국（Seomyeon Dajeong Pharmacy）</b>：西面推薦這家購買以上清單。<br><a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent('서면다정약국')}" target="_blank" rel="noopener" style="margin-top:6px;">📍 Naver Map</a></li>
+      <li class="warn"><b>메디스퀘어약국（Medi Square Pharmacy）</b>：位於南浦洞三街，剛好在 Day 4 路線上（BIFF廣場、札嘎其市場附近），比西面更順路，不用特地跑一趟。<br>地址：釜山廣域市中區南浦洞三街 1-3<br><a class="maplink" href="https://naver.me/FsoSK8zu" target="_blank" rel="noopener" style="margin-top:6px;">📍 Naver Map</a></li>
+    </ul>
+  </div>
+`;
+
+const OLIVEYOUNG = `
+  <div class="tip-section">
+    <h3>🧴 保養</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA230418238" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">✨</div>
+      <div class="product-info">
+        <div class="p-name">Biodance Collagen 面膜</div>
+        <div class="p-kr">Bio-Collagen Real Deep Mask · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA240423242" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🩹</div>
+      <div class="product-info">
+        <div class="p-name">Mediheal Madecassoside Pad（100片）</div>
+        <div class="p-kr">舒緩調理棉片 · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩23,000～26,000</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA210610734" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💧</div>
+      <div class="product-info">
+        <div class="p-name">S.NATURE Aqua Squalane Cream</div>
+        <div class="p-kr">角鯊烷保濕乳霜 · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩24,000～28,000</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>☀️ 防曬</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA220414581" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">☀️</div>
+      <div class="product-info">
+        <div class="p-name">ROUND LAB 獨島防曬乳</div>
+        <div class="p-kr">1025 Dokdo Sunscreen · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩18,000～22,000</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA230418385" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">☀️</div>
+      <div class="product-info">
+        <div class="p-name">ROUND LAB 防曬棒</div>
+        <div class="p-kr">Birch Juice Sun Stick · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩18,000～22,000</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>💄 彩妝</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260540032" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">✨</div>
+      <div class="product-info">
+        <div class="p-name">so natural FIXX 灰色定妝蜜粉</div>
+        <div class="p-kr">控油定妝噴霧 · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩14,000～18,000</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA210911799" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🎨</div>
+      <div class="product-info">
+        <div class="p-name">The Saem 遮瑕</div>
+        <div class="p-kr">Cover Perfection Tip Concealer · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260136903" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💋</div>
+      <div class="product-info">
+        <div class="p-name">PERIPERA Mood Glowy Tint #15</div>
+        <div class="p-kr">選色時確認 #15 色號是否有貨 · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA210004639" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🧽</div>
+      <div class="product-info">
+        <div class="p-name">Fillimilli Cushion Pang Pang Puff</div>
+        <div class="p-kr">2P · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>🧼 清潔／護髮</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA240322771" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🧴</div>
+      <div class="product-info">
+        <div class="p-name">Banila Co Clean It Zero 卸妝霜</div>
+        <div class="p-kr">Original Cleansing Balm 100mL · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA240724668" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💇</div>
+      <div class="product-info">
+        <div class="p-name">Lador Angel Muguet 護髮油</div>
+        <div class="p-kr">Perfumed Hair Oil（選 Angel Muguet 香調）· 🔗 Olive Young 官網</div>
+        <div class="p-price">₩18,000～22,000</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>🩹 痘痘護理</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA250430335" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🔵</div>
+      <div class="product-info">
+        <div class="p-name">Care Plus 大包裝痘痘貼</div>
+        <div class="p-kr">Scar Cover Spot Patch #Slim 112片 · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA251033910" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🔬</div>
+      <div class="product-info">
+        <div class="p-name">Acropass 微針痘痘貼</div>
+        <div class="p-kr">Blemish Care Microcone Patch 8P · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>🦑 零食</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260742069" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🥯</div>
+      <div class="product-info">
+        <div class="p-name">DELIGHT PROJECT Bagel Chips（베이글칩）</div>
+        <div class="p-kr">🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <ul class="tip-list">
+      <li><b>必買：갈릭버터（大蒜奶油）</b> — 鹹香、蒜香濃郁，評價最高，優先買這款</li>
+      <li><b>허니버터（蜂蜜奶油）</b> — 次選口味</li>
+    </ul>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260742000" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🦑</div>
+      <div class="product-info">
+        <div class="p-name">DELIGHT PROJECT 魷魚糯米脆條</div>
+        <div class="p-kr">🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <ul class="tip-list">
+      <li><b>★★★★★ 원맛／기본（原味／基本鹹香）</b> — 最經典、最穩，魷魚鮮味＋糯米脆感最明顯</li>
+      <li><b>스리라차 마요（Sriracha Mayo 是拉差蛋黃醬）</b> — 微辣鹹香口味，喜歡辣的可以試試</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>📍 建議分店</h3>
+    <ul class="tip-list">
+      <li><b>Olive Young 西面伽倻大路店：</b>行程 Day 3 20:00 已排入，記得出示 VBP 確認滿額贈禮。<br><a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent('올리브영 서면가야대로점')}" target="_blank" rel="noopener" style="margin-top:6px;">📍 Naver Map</a></li>
     </ul>
   </div>
 `;
@@ -524,6 +745,16 @@ function renderTabs(){
       <div class="d-date">📜</div>
       <div class="d-week">小提醒</div>
     </div>
+    <div class="tab ${activeKey==='pharmacy'?'active':''}" data-key="pharmacy">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">💊</div>
+      <div class="d-week">藥局清單</div>
+    </div>
+    <div class="tab ${activeKey==='oliveyoung'?'active':''}" data-key="oliveyoung">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">🛍️</div>
+      <div class="d-week">OY清單</div>
+    </div>
   `;
   tabbar.querySelectorAll('.tab').forEach(el=>{
     el.addEventListener('click', ()=>{
@@ -538,6 +769,14 @@ function renderTabs(){
 function renderPanel(){
   if(activeKey === 'tips'){
     panel.innerHTML = TIPS;
+    return;
+  }
+  if(activeKey === 'pharmacy'){
+    panel.innerHTML = PHARMACY;
+    return;
+  }
+  if(activeKey === 'oliveyoung'){
+    panel.innerHTML = OLIVEYOUNG;
     return;
   }
   const day = DATA.find(d=>d.key===activeKey);
