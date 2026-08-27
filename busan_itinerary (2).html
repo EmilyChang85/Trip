@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>釜山 5 天 4 夜行程手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2A32;
+    --ink-soft:#4C5B62;
+    --paper:#F7F3E8;
+    --paper-raised:#FFFDF7;
+    --sea:#1F6F86;
+    --sea-deep:#153F4C;
+    --coral:#D9572C;
+    --gold:#DFA83D;
+    --mint:#7FA99B;
+    --line:#DCD4C2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+  .app{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--paper);
+    position:relative;
+  }
+
+  /* ---------- Header ---------- */
+  header.masthead{
+    background:linear-gradient(160deg, var(--sea-deep) 0%, var(--sea) 100%);
+    color:var(--paper-raised);
+    padding:22px 20px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.masthead::after{
+    content:"";
+    position:absolute;
+    right:-30px; top:-30px;
+    width:140px; height:140px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:50%;
+  }
+  header.masthead::before{
+    content:"";
+    position:absolute;
+    right:20px; top:40px;
+    width:70px; height:70px;
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:50%;
+  }
+  .eyebrow{
+    font-family:'Roboto Mono', monospace;
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--gold);
+    text-transform:uppercase;
+    font-weight:700;
+  }
+  h1.trip-title{
+    font-family:'Noto Serif TC', serif;
+    font-weight:900;
+    font-size:26px;
+    margin:6px 0 4px;
+    letter-spacing:1px;
+    position:relative;
+    z-index:1;
+  }
+  .trip-sub{
+    font-size:12.5px;
+    color:#D9E7EA;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- VBP status banner ---------- */
+  .vbp-banner{
+    margin:14px 20px 0;
+    background:rgba(255,255,255,0.08);
+    border:1px dashed rgba(255,255,255,0.35);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:12px;
+    color:#F3EFE2;
+    position:relative;
+    z-index:1;
+    line-height:1.6;
+  }
+  .vbp-banner b{color:var(--gold); font-family:'Roboto Mono',monospace;}
+  .nav-mode-toggle{
+    margin-top:10px;
+    padding:6px 10px;
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    color:var(--paper-raised);
+    font:600 11px 'Noto Sans TC', sans-serif;
+    cursor:pointer;
+  }
+
+  /* ---------- Ticket tab bar ---------- */
+  nav.tabbar{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:16px 16px 0;
+    scrollbar-width:none;
+  }
+  nav.tabbar::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    width:76px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px 10px 4px 4px;
+    padding:9px 6px 10px;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .tab::after{
+    content:"";
+    position:absolute;
+    bottom:-1px; left:50%;
+    transform:translateX(-50%);
+    width:60%; height:5px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px);
+  }
+  .tab .d-num{
+    font-family:'Roboto Mono', monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    letter-spacing:1px;
+  }
+  .tab .d-date{
+    font-family:'Noto Serif TC', serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink);
+    margin-top:2px;
+  }
+  .tab .d-week{
+    font-size:10px;
+    color:var(--mint);
+    font-weight:500;
+    margin-top:1px;
+  }
+  .tab.active{
+    background:var(--sea-deep);
+    border-color:var(--sea-deep);
+    transform:translateY(-3px);
+    box-shadow:0 6px 14px rgba(21,63,76,0.35);
+  }
+  .tab.active .d-num{color:var(--gold);}
+  .tab.active .d-date{color:#fff;}
+  .tab.active .d-week{color:#BFE0E8;}
+  .tab.active::after{
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 4px, transparent 4px 8px);
+  }
+
+  /* ---------- Day panel ---------- */
+  main.panel{
+    padding:18px 18px 10px;
+  }
+  .day-heading{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:14px;
+    border-bottom:2px solid var(--sea-deep);
+    padding-bottom:8px;
+  }
+  .day-heading .big-num{
+    font-family:'Noto Serif TC', serif;
+    font-weight:900;
+    font-size:34px;
+    color:var(--sea-deep);
+    line-height:1;
+  }
+  .day-heading .headline{
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .day-heading .headline .date-line{
+    font-family:'Roboto Mono', monospace;
+    font-size:11px;
+    color:var(--coral);
+    font-weight:700;
+    display:block;
+    margin-bottom:2px;
+  }
+
+  /* timeline */
+  .timeline{
+    position:relative;
+    padding-left:2px;
+  }
+  .item{
+    display:flex;
+    gap:12px;
+    padding:0 0 18px;
+    position:relative;
+  }
+  .item::before{
+    content:"";
+    position:absolute;
+    left:28px; top:22px; bottom:-2px;
+    width:1px;
+    background:var(--line);
+  }
+  .item:last-child::before{display:none;}
+  .item .time-col{
+    flex:0 0 56px;
+    font-family:'Roboto Mono', monospace;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--sea-deep);
+    padding-top:2px;
+    text-align:right;
+  }
+  .item .dot-col{
+    flex:0 0 14px;
+    display:flex;
+    justify-content:center;
+  }
+  .item .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--sea);
+    margin-top:5px;
+    border:2px solid var(--paper-raised);
+    box-shadow:0 0 0 1px var(--sea);
+  }
+  .item.key .dot{background:var(--coral); box-shadow:0 0 0 1px var(--coral);}
+  .item .content{
+    flex:1;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+  }
+  .item .tag{
+    display:inline-block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    padding:2px 7px;
+    border-radius:20px;
+    margin-bottom:5px;
+    background:rgba(31,111,134,0.1);
+    color:var(--sea-deep);
+  }
+  .item.food .tag{background:rgba(223,168,61,0.18); color:#8A5F14;}
+  .item.transit .tag{background:rgba(127,169,155,0.2); color:#3E6156;}
+  .item.key .tag{background:rgba(217,87,44,0.15); color:var(--coral);}
+  .item .title{
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .item .desc{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .item .maplink{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    color:var(--sea-deep);
+    background:rgba(31,111,134,0.09);
+    border:1px solid rgba(31,111,134,0.25);
+    padding:3px 9px;
+    border-radius:20px;
+    text-decoration:none;
+    margin-top:4px;
+    margin-right:6px;
+  }
+  .item .maplink:active{background:rgba(31,111,134,0.2);}
+  .item .maplink.booking{
+    color:var(--coral);
+    background:rgba(217,87,44,0.09);
+    border-color:rgba(217,87,44,0.3);
+  }
+  .item .note{
+    margin-top:6px;
+    font-size:11.5px;
+    color:var(--coral);
+    background:rgba(217,87,44,0.07);
+    border-left:2px solid var(--coral);
+    padding:5px 8px;
+    border-radius:0 4px 4px 0;
+    line-height:1.55;
+  }
+  .item .view-alt{display:none;}
+  .item.show-alt .view-primary{display:none;}
+  .item.show-alt .view-alt{display:block;}
+  .item .alt-toggle{
+    display:inline-block;
+    margin-top:6px;
+    font-size:11px;
+    font-weight:700;
+    color:var(--mint);
+    background:rgba(127,169,155,0.15);
+    border:1px solid rgba(127,169,155,0.4);
+    padding:3px 9px;
+    border-radius:20px;
+    cursor:pointer;
+    font-family:'Noto Sans TC', sans-serif;
+  }
+  .item .alt-toggle:active{background:rgba(127,169,155,0.3);}
+  .item .alt-toggle-alt{display:none;}
+  .item.show-alt .alt-toggle-primary{display:none;}
+  .item.show-alt .alt-toggle-alt{display:inline;}
+
+  /* ---------- 交通精簡連接條 ---------- */
+  .item.transit-row{
+    padding-bottom:12px;
+  }
+  .item.transit-row::before{
+    background:repeating-linear-gradient(to bottom, var(--line) 0 3px, transparent 3px 7px);
+  }
+  .item.transit-row .dot{
+    width:6px; height:6px;
+    background:var(--paper);
+    border:1.5px solid var(--mint);
+    box-shadow:none;
+    margin-top:6px;
+  }
+  .item.transit-row .content{
+    background:transparent;
+    border:none;
+    border-radius:0;
+    padding:0;
+  }
+  .item.transit-row .transit-line{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .item.transit-row .transit-tag{
+    font-family:'Roboto Mono', monospace;
+    font-size:10.5px;
+    font-weight:700;
+    color:var(--mint);
+    white-space:nowrap;
+  }
+  .item.transit-row .transit-title{
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-soft);
+  }
+  .item.transit-row .transit-desc{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    opacity:0.8;
+    margin-top:1px;
+  }
+  .item.transit-row .transit-links{
+    margin-top:3px;
+  }
+  .item.transit-row .maplink{
+    font-size:10px;
+    padding:2px 7px;
+    margin-top:0;
+  }
+  .item.transit-row .note{
+    margin-top:4px;
+  }
+
+  /* tips tab styling */
+  .tip-section{
+    margin-bottom:18px;
+  }
+  .tip-section h3{
+    font-family:'Noto Serif TC', serif;
+    font-size:15px;
+    color:var(--sea-deep);
+    margin:0 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px dashed var(--line);
+  }
+  .tip-list{
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .tip-list li{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:9px 11px;
+    margin-bottom:8px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .tip-list li b{color:var(--sea-deep);}
+  .tip-list li.warn{border-left:3px solid var(--coral);}
+  .tip-list li.warn b{color:var(--coral);}
+  .product-card{
+    display:flex; align-items:center; gap:12px;
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:8px; padding:10px 12px; margin-bottom:8px;
+    color:inherit; cursor:pointer;
+  }
+  .product-card:active{background:rgba(31,111,134,0.08);}
+  .fruit-card{
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:10px; overflow:hidden; margin-bottom:14px;
+  }
+  .fruit-card img{width:100%; display:block;}
+  .fruit-card .fruit-body{
+    padding:10px 12px; display:flex; align-items:center; gap:10px;
+  }
+  .fruit-card .fruit-info{flex:1;}
+  .fruit-card .f-name{font-weight:700; font-size:14px; color:var(--ink);}
+  .fruit-card .f-kr{font-size:12.5px; color:var(--mint); margin-top:2px;}
+  .fruit-card .speaker-btn{
+    flex:0 0 auto; width:42px; height:42px; border-radius:50%;
+    background:var(--sea-deep); color:#fff; border:none;
+    font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .fruit-card .speaker-btn:active{background:var(--sea);}
+  .product-icon{
+    flex:0 0 44px; height:44px; border-radius:8px;
+    background:rgba(31,111,134,0.1); color:var(--sea-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+  }
+  .product-info{flex:1;}
+  .product-info .p-name{font-weight:700; font-size:13.5px; color:var(--ink);}
+  .product-info .p-kr{font-size:11.5px; color:var(--mint); margin-top:1px;}
+  .product-info .p-price{font-size:12px; color:var(--coral); font-weight:700; margin-top:3px;}
+
+  footer{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    padding:20px 20px 6px;
+    font-family:'Roboto Mono', monospace;
+    letter-spacing:0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="masthead">
+    <div class="eyebrow">BUSAN · 釜山自由行</div>
+    <h1 class="trip-title">5 天 4 夜精華行程</h1>
+    <div class="trip-sub">2026 / 08 / 28 ( 五 ) — 09 / 01 ( 二 )　西面 · 甘川洞 · 海雲台</div>
+    <div class="vbp-banner">
+      🎫 <b>Visit Busan Pass</b> 48 小時效期：<b>8/29 14:50</b> 開卡 → <b>8/31 14:50</b> 前刷入即可延續使用
+    </div>
+    <button id="nav-mode-toggle" class="nav-mode-toggle" type="button"></button>
+  </header>
+
+  <nav class="tabbar" id="tabbar"></nav>
+
+  <main class="panel" id="panel"></main>
+
+  <footer>釜山行程手冊 · 建議加入主畫面離線查看</footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    key:"d1", num:"DAY 1", date:"8/28", week:"週五", title:"抵達釜山 → 西面入住 → 暖身烤肉",
+    items:[
+      {t:"15:30–16:30", type:"transit", tag:"抵達", title:"金海國際機場", desc:"入境審查、領取行李。", map:"김해국제공항"},
+      {t:"16:30 前", type:"key", tag:"VBP 換卡", title:"旅遊諮詢處 Tourist Information Center", desc:"國際線入境大廳 1 樓，非常顯眼好找，出示 App 裡的 QR Code 兌換釜山通行證實體卡。", note:"🚨 營業時間 10:00–17:00（中午 12:00–13:00 休息），17:00 後就換不到了！抵達到領完行李約 16:30，等於只剩約 30 分鐘緩衝，建議一領完行李立刻優先前往，換完卡再處理換錢與叫車。💡 pass1.png / pass2.png 這兩張 QR Code 就是拿來這裡兌換實體卡用的，換到卡之後之後的行程都是刷實體卡，不用再出示 QR Code。"},
+      {t:"16:30 前", type:"transit", tag:"換錢", title:"機場外換錢所 Money Box", desc:"出境後到 1 樓 Gate 3，過馬路後右轉直走約 150m，看到黃色招牌 Money Box 即達。", note:"💱 建議先在這裡換好現金，再叫車前往飯店。"},
+      {t:"16:30–17:20", type:"transit", tag:"🚕 計程車 ₩15,800", title:"計程車 → 西面棕點商務飯店", desc:"Brown Dot Business Seomyeon（브라운도트 비지니스 서면역점）。32 分鐘、15km。", note:"🚇 地鐵替代方案：₩2,100×2，搭到부암역（釜山2號線）6號出口（有電梯），走路 8 分鐘到飯店。但剛下飛機行李多，建議還是搭計程車省力。", map:"브라운도트 비지니스 서면역점", route:{from:"김해공항", to:"서면_호텔"}},
+      {t:"17:20–18:00", type:"key", tag:"辦卡", title:"樂天百貨西面本店 領取樂天觀光會員卡", desc:"롯데백화점 부산본점，與西面地鐵站直接連通，走路就到。領取含 T-money 交通卡功能的樂天觀光會員卡。", note:"🎫 位置：1 樓退稅櫃檯（Saint Laurent 附近）。建議 11:00–19:00 之間辦理，避開開門/打烊人潮。記得帶護照，填簡單資料＋Email 驗證即可領取。", map:"롯데백화점 부산본점"},
+      {t:"18:30–20:30", type:"food", tag:"晚餐", title:"83 獬豸（厚切豬肉）", desc:"有專人代烤，適合抵達第一晚放鬆享用。", note:"⚠️ 83 獬豸非常熱門，建議 18:00 準時上線 Catch Table App 抽號，避免現場久候。", map:"83해치 서면점", booking:"https://www.catchtable.net/zh-TW/explore/shop/83haechi", syncAlt:"next",
+        alt:{title:"돼지나무 사랑걸렸네 서면 본점（豬木 釜山西面總店）", desc:"若 83 獬豸候位太久或訂不到，可改來這家。", note:"💡 若改吃這家，晚餐後去이마트문현점會更順路：돼지나무→이마트문현점走路 1.8km/29分（大眾運輸約16分），比83해치→이마트문현점（走路3.1km/27分、大眾運輸約13分）更近。", map:"돼지나무 사랑걸렸네 서면 본점", booking:"https://www.catchtable.net/zh-TW/shop/pigtreehanginlove"}
+      },
+      {t:"約 20:30", type:"transit", tag:"🚇 地鐵2號線 2站", title:"83 獬豸 → 이마트 문현점", desc:"從83獬豸步行至서면역，搭釜山地鐵2號線往國際金融中心方向，坐2站到국제금융센터·부산은행역，1號出口出來走3–4分鐘即達。", note:"🚶 走路整段約27分鐘、3.1km，距離較遠不建議直接走，搭地鐵較省力。", map:"이마트 문현점", route:{from:"83해치서면점", to:"이마트문현점", mode:"public"}, linkedAlt:true,
+        alt:{title:"돼지나무 사랑걸렸네 → 이마트 문현점", desc:"晚餐後從돼지나무前往이마트문현점，步行約1.8km／29分鐘；大眾運輸約16分鐘。", note:"💡 改吃備案後，這段距離較近；仍可前往국제금융센터·부산은행역，再步行至 E-Mart。", map:"이마트 문현점", route:{from:"돼지나무서면점", to:"이마트문현점", mode:"public"}}},
+      {t:"晚間 21:00–22:00", type:"", tag:"採買", title:"이마트 문현점（E-Mart 文峴店）", desc:"부산 남구 전포대로91번길 47，一般超市系統賣場，可採買零食、生活用品。營業時間 10:00–23:00。", note:"⚠️ 每月第 2、4 個週一公休。⚠️ 距離晚餐地點較遠（走路27分/3.1km），建議搭大眾運輸或計程車前往，抓多一點交通時間。", map:"이마트 문현점"},
+      {t:"晚間 其餘時段", type:"", tag:"漫遊", title:"西面商圈散步", desc:"熟悉飯店周邊環境、超商與藥妝店位置。"}
+    ]
+  },
+  {
+    key:"d2", num:"DAY 2", date:"8/29", week:"週六", title:"機張松葉蟹 → 滑車與海岸列車 → 鑽石灣夜航",
+    items:[
+      {t:"10:30", type:"transit", tag:"🚇 地鐵＋東海線 約55分", title:"西面飯店 → Haesong 巨蟹機張總店", desc:"🚶 飯店 → 西面站約 10 分鐘；🚇 釜山地鐵 1 號線西面 → 教大站約 9 分鐘；🚉 東海線教大 → 機張站約 28 分鐘；🚶 機張站 → Haesong 巨蟹約 8 分鐘。總時間與計程車估算差不多。", note:"💡 從西面到機張搭地鐵更省錢，抵達機張站後步行約 8 分鐘到餐廳。", route:{from:"서면_호텔", to:"기장해송대게", mode:"public"}},
+      {t:"約 12:00 起", type:"food", tag:"午餐（慢慢吃）", title:"Haesong 巨蟹（해송대게）機張總店", desc:"地址：釜山廣域市機張郡機張邑大羅里425-13。到店後挑選螃蟹，現場秤重烹煮。今天重點行程，不用一直看時間，吃到滿意再走。", note:"💰 價格需現場確認與議價。💡 海岸列車不用預約、現場排隊換票即可，但假日人多，用餐後往回推，大約抓 15:30–16:00 前離開機張，儘量早點到松亭排隊比較保險。", mapUrl:"https://naver.me/51uFWNj0", mapLabel:"📍 Naver Map · Haesong 巨蟹"},
+      {t:"視情況出發", type:"transit", tag:"🚕 計程車 約₩9,000", title:"Haesong 巨蟹 → Skyline Luge", desc:"約 10–15 分鐘、6km（估算），兩地都在機張沿海一帶，距離很近。", note:"⚠️ 此段車資為估算值，尚未實測，出發前建議先用 Kakao T／Uber 抓實際報價，確認後再更新這裡的金額。", route:{from:"기장해송대게", to:"루지"}},
+      {t:"抵達後彈性遊玩", type:"", tag:"活動", title:"Skyline Luge 釜山", desc:"스카이라인 루지 부산。不用硬卡 14:30，抵達後直接玩，玩盡興即可，玩完再去逛 Outlet，輕裝上陣不用帶著購物袋滑車。", map:"스카이라인 루지 부산"},
+      {t:"玩 Luge 時", type:"key", tag:"VBP 關鍵", title:"正式刷卡開通 Visit Busan Pass", desc:"抵達 Luge 刷卡開通即可，不用卡在特定時間點。效期為 48 小時，會持續至 8/31 同時段，務必先開好 App QR Code。"},
+      {t:"玩完走過去", type:"transit", tag:"🚶 步行", title:"Skyline Luge → 롯데프리미엄아울렛 동부산점", desc:"同一園區內，步行即可到達，不用叫車。", mapUrl:"https://kko.to/oJWIbM2IlA", mapLabel:"📍 KakaoMap · OLIVE YOUNG", route:{from:"루지", to:"아울렛", mode:"walk"}},
+      {t:"約 45 分鐘", type:"", tag:"🎁 Klook 活動迎賓禮", title:"롯데프리미엄아울렛 동부산점（樂天 Premium Outlet 東釜山店）", desc:"這段不是單純逛 Outlet，而是為了完成 Klook 活動、每筆訂單領取 1 份迎賓禮：Olive Young Delight Project 貝果脆片 4 包。跟滑車在同一個오시리아觀光園區裡，滑車玩完直接前往。", note:"🎁 Klook 活動每筆訂單限 1 份迎賓禮，內容為 Delight Project 貝果脆片 4 包。⏰ 抓 45 分鐘左右，時間緊就優先領取迎賓禮，再視情況逛街；逛完記得留時間前往松亭海岸列車站。", map:"롯데프리미엄아울렛 동부산점"},
+      {t:"約 16:30 前", type:"transit", tag:"🚕 計程車 ₩5,200", title:"롯데아울렛 → 海雲台藍線公園松亭站", desc:"前往海雲台海岸列車的松亭站，約 7 分鐘、2.6km。", note:"⏰ 不用卡死 17:00，但假日人多，建議儘量提早抵達松亭站排隊換票，避免要等下一班。", mapUrl:"https://naver.me/GEXhttm0", mapLabel:"📍 Naver Map · 海雲台藍線公園松亭站", route:{from:"아울렛", to:"송정해안열차"}},
+      {t:"約 17:00 起", type:"key", tag:"🎫 VBP 合作景點", title:"海雲台藍線公園 · 海邊列車", desc:"해운대블루라인파크 해변열차，松亭 → 尾浦（單程）。不用事先預約，現場排隊兌換票券即可上車。", note:"🎫 出示 App QR Code 至櫃檯兌換乘車票券。⚠️ 假日班次可能候補或需等下一班，儘量提早排隊。", mapUrl:"https://naver.me/GEXhttm0", mapLabel:"📍 Naver Map · 海雲台藍線公園松亭站"},
+      {t:"約 20～60 分鐘", type:"", tag:"留白", title:"尾浦海邊自由活動", desc:"視當下狀況逗留 20～60 分鐘，在尾浦海邊咖啡廳坐著看海放鬆即可，不用勉強拉長或縮短。", note:"⏰ 今天唯一真正固定的時間點：20:00 鑽石灣碼頭報到，記得往回推抓時間離開尾浦。"},
+      {t:"視情況出發", type:"transit", tag:"🚕 計程車 ₩15,900", title:"尾浦 → 鑽石灣遊艇", desc:"含過路費 ₩1,000，28 分鐘、15km。有預約時間，不冒塞車風險，建議直接叫車。", route:{from:"미포", to:"다이아몬드베이"}},
+      {t:"20:00", type:"key", tag:"🎫 VBP 合作景點", title:"鑽石灣遊艇碼頭報到", desc:"다이아몬드베이，20:30 啟航。中文地址：釜山南區盆浦路 101／韓文地址：부산광역시 남구 분포로 101。搭船處確切位置：位於馬路對面靠碼頭一側。電話：0507-1316-0033。", note:"⚠️ 需提前致電或透過 App 預約；VBP 使用者現場需補 5,000 韓元附加費。⚠️ Naver Map 定位地點跟實際登船處會有落差，請依「馬路對面靠碼頭一側」找路。🌊 純粹看夜景行程，晚上海上風大會搖，記得帶暈船藥、外套保暖。", mapUrl:"https://naver.me/GrqCFoQT", website:"http://diamond.tims.kr"},
+      {t:"約 21:45", type:"transit", tag:"🚇 步行+地鐵 ₩3,200", title:"鑽石灣 → 西面", desc:"步行 23 分鐘到南川口站（2號線）2號出口，搭地鐵 13 分鐘到西面站（₩1,600×2）。晚上不趕時間，不塞車，比叫車更划算。"},
+      {t:"22:15", type:"food", tag:"宵夜（可彈性）", title:"密陽血腸豬肉湯飯 西面店", desc:"밀양순대돼지국밥。若當天想早點休息，這餐可視體力狀況彈性決定是否前往。", map:"밀양순대돼지국밥 서면점"}
+    ]
+  },
+  {
+    key:"d3", num:"DAY 3", date:"8/30", week:"週日", title:"松島纜車 → Spa Land 汗蒸幕 → 購物",
+    items:[
+      {t:"10:00", type:"food", tag:"早餐", title:"EGG DROP 西面店", desc:"에그드랍。", map:"에그드랍 서면점"},
+      {t:"約 11:10", type:"transit", tag:"🚕 計程車 ₩13,500", title:"西面 → 松島纜車", desc:"36 分鐘、12km。", route:{from:"서면역", to:"송도케이블카"}},
+      {t:"11:50–13:20", type:"key", tag:"🎫 VBP 合作景點", title:"松島海上水晶纜車", desc:"송도해상케이블카。", note:"🎫 出示 App QR Code 至櫃檯兌換搭乘票券（VBP 需每個景點各自兌換票券，不是直接刷卡入場）。", map:"송도해상케이블카"},
+      {t:"順遊", type:"food", tag:"小吃", title:"松島天空公園站 小吃攤", desc:"纜車終點站出口有傳統韓式小吃攤，賣熱狗、炒年糕、魚糕、烤魷魚等。", note:"🌭 順路吃個熱狗當點心，不用特地繞路。", map:"송도스카이파크"},
+      {t:"約 13:25", type:"transit", tag:"🚕 計程車 ₩10,500", title:"松島 → ARTE MUSEUM", desc:"23 分鐘、8km。", route:{from:"송도케이블카", to:"아르떼"}},
+      {t:"約 13:50–15:00", type:"key", tag:"🎫 VBP 合作景點", title:"ARTE MUSEUM BUSAN", desc:"아르떼뮤지엄 부산，位於影島區海洋路247番街29號，媒體藝術沉浸展，參觀約需 1 小時。營業每日 10:00–20:00，最後入場 19:00。", note:"🎫 記得出示 App QR Code 核實 VBP 優惠內容（免費或折扣）。這天沒有效期壓力，時間充裕。", map:"아르떼뮤지엄 부산"},
+      {t:"約 15:00", type:"transit", tag:"🚕 計程車 ₩20,100", title:"ARTE MUSEUM → Spa Land", desc:"含過路費 ₩2,400，24 分鐘、19km。", route:{from:"아르떼", to:"스파랜드"}},
+      {t:"約 15:30 起", type:"key", tag:"🎫 VBP 合作景點", title:"Spa Land 汗蒸幕", desc:"스파랜드 신세계센텀시티점。刷入後即可不受時效限制悠閒使用設施。", note:"🎉 離 8/31 14:50 效期截止還有一整天以上緩衝，不用趕時間，放心久待放鬆。", map:"스파랜드 신세계센텀시티점"},
+      {t:"18:10–19:30", type:"food", tag:"晚餐", title:"新世界百貨 9 樓 · 舍利園", desc:"사리원，就在 Spa Land 同一棟樓，不用移動。", note:"🚶 不用訂位，現場隨機應變。", map:"사리원 신세계센텀시티점"},
+      {t:"約 19:40", type:"transit", tag:"🚇 地鐵 ₩3,600", title:"Centum City → 西面", desc:"地鐵 2 號線，14 站、26 分鐘（₩1,800×2）。站內直接連接百貨，不塞車、不用花計程車錢。"},
+      {t:"20:00", type:"", tag:"購物", title:"Olive Young 西面伽倻大路店", desc:"올리브영 서면가야대로점。", note:"💡 持 VBP 至此合作分店購物，向店員出示可確認滿額贈禮或優惠（視現場活動而定）。", map:"올리브영 서면가야대로점"},
+      {t:"22:00", type:"food", tag:"外送", title:"炸雞外送", desc:"回飯店請櫃檯代訂炸雞外送，放鬆享用。"}
+    ]
+  },
+  {
+    key:"d4", num:"DAY 4", date:"8/31", week:"週一", title:"甘川洞文化村 → 南浦洞慢遊 → 樂天超市",
+    items:[
+      {t:"約 10:58", type:"transit", tag:"🚕 計程車 ₩12,400", title:"西面 → 甘川洞（手翻書）", desc:"32 分鐘、10km。", route:{from:"서면역", to:"플립북"}},
+      {t:"11:30–14:00", type:"", tag:"景點", title:"甘川洞文化村", desc:"감천문화마을。", note:"🚕 從西面搭計程車（約 20 分）直達山坡最高處入口，由上往下走最省力。", map:"감천문화마을",
+        alt:{title:"白淺灘文化村（흰여울문화마을）", desc:"位於影島區흰여울길379，海岸懸崖村落、咖啡廳看海景聞名。若甘川洞人潮太多或想換口味可考慮改去這裡。", note:"📍 地理位置上更靠近下午的札嘎其市場、南浦洞（同樣鄰近影島），比甘川洞更順路，但坡道階梯較多、腹地較小，逛的時間可以抓短一點。", map:"흰여울문화마을"}
+      },
+      {t:"順遊", type:"key", tag:"🎫 VBP 合作景點", title:"움직이는 사진상점（手翻書體驗）", desc:"位於甘川2路170-1。拍攝 8 秒動態影片，製成專屬翻頁動畫書（플립북），提供免費服裝道具租借，約 5 分鐘現場出圖。", note:"🎫 出示 App QR Code 兌換體驗券。", map:"움직이는 사진상점 감천문화마을"},
+      {t:"順遊", type:"food", tag:"甜點/伴手禮", title:"Bada Sand（바다샌드）", desc:"甘川洞人氣手工餅乾，奶油／巧克力／起司三種口味可自由組裝成綜合禮盒（買三種自組成 3 盒綜合）。", note:"💬 私心推薦：奶油口味最好吃！", map:"바다샌드 감천문화마을"},
+      {t:"約 14:18", type:"transit", tag:"🚕 計程車 ₩6,000", title:"甘川洞 → 札嘎其市場", desc:"12 分鐘、2.7km。超便宜，跨區下坡直接叫車最省事。", route:{from:"감천", to:"자갈치"}},
+      {t:"14:30–16:00", type:"food", tag:"午餐", title:"부산족발（Busan Jokbal）", desc:"位於富平豬腳街的 부산족발，招牌是釜山風味冷菜豬腳（냉채족발）。地址：釜山廣域市中區光復路19-1。", note:"📞 電話：+82-507-1412-5359。營業時間約 10:00–24:00，出發前仍建議確認現場狀況。", map:"부산족발"},
+      {t:"16:00–18:00", type:"", tag:"漫遊", title:"BIFF 廣場 · 罐頭市場 · 南浦洞商圈", desc:"비프광장，隨走隨逛，不用趕行程。", map:"비프광장"},
+      {t:"18:00–19:30", type:"food", tag:"晚餐", title:"成日家盲鰻", desc:"성일집。", note:"🚶 不用訂位，現場隨機應變。", map:"성일집"},
+      {t:"19:40–21:30", type:"", tag:"採買", title:"樂天超市光復店", desc:"롯데마트 광복점，採買伴手禮，現場辦理退稅。", map:"롯데마트 광복점"},
+      {t:"21:30 後", type:"key", tag:"打包提醒", title:"回飯店打包行李", desc:"明天（Day 5）一早就要退房出發，建議今晚先把行李收好，隔天只需拿隨身物品即可。"}
+    ]
+  },
+  {
+    key:"d5", num:"DAY 5", date:"9/1", week:"週二", title:"賦歸回台",
+    items:[
+      {t:"05:50–06:00", type:"", tag:"起床", title:"起床、簡單整理", desc:"行李若前一晚已收好，這段只需拿隨身物品即可。"},
+      {t:"06:10–06:20", type:"transit", tag:"退房", title:"飯店退房、請櫃檯代叫計程車", desc:"", map:"브라운도트 비지니스 서면역점"},
+      {t:"06:20–06:50", type:"transit", tag:"🚕 計程車 ₩14,300", title:"出發前往金海機場", desc:"24 分鐘、15km。", route:{from:"서면_호텔", to:"김해공항"}},
+      {t:"06:50 左右", type:"transit", tag:"抵達", title:"抵達金海機場", desc:"", map:"김해국제공항"},
+      {t:"07:00–08:00", type:"key", tag:"報到", title:"報到、安檢、出境", desc:"預留 1 小時處理流程，旺季也有緩衝空間。"},
+      {t:"08:00–08:20", type:"key", tag:"免稅品領取", title:"領取免稅品", desc:"📍 金海國際機場國際線 2 樓，12～13 號登機門前。完成報到、安檢與出境後，前往免稅品取貨處領取事前購買的免稅品。", note:"⚠️ 請準備護照、登機證與免稅品取貨憑證；建議預留時間確認品項與數量。"},
+      {t:"09:00", type:"key", tag:"起飛", title:"班機起飛，返回台灣", desc:""}
+    ]
+  }
+];
+
+const PLACE_COORDS = {
+  "83해치 서면점": {lat:35.1580029, lng:129.0611124},
+  "감천문화마을": {lat:35.0973935, lng:129.0105921},
+  "김해국제공항": {lat:35.1728688, lng:128.9471783},
+  "이마트 문현점": {lat:35.14432, lng:129.06426},
+  "롯데마트 광복점": {lat:35.0976981, lng:129.0361688},
+  "롯데백화점 부산본점": {lat:35.1564378, lng:129.0556096},
+  "밀양순대돼지국밥 서면점": {lat:35.1537428, lng:129.0598114},
+  "바다샌드 감천문화마을": {lat:35.0973935, lng:129.0105921},
+  "브라운도트 비지니스 서면역점": {lat:35.1567037, lng:129.054073},
+  "비프광장": {lat:35.0984918, lng:129.0276678},
+  "사리원 신세계센텀시티점": {lat:35.1689218, lng:129.1296311},
+  "성일집": {lat:35.0993345, lng:129.0374018},
+  "소문난손칼국수밀면": {lat:35.1543478, lng:129.0659882},
+  "송도스카이파크": {lat:35.0615805, lng:129.0205254},
+  "송도해상케이블카": {lat:35.0763876, lng:129.0236199},
+  "스카이라인 루지 부산": {lat:35.1940567, lng:129.2186386},
+  "스파랜드 신세계센텀시티점": {lat:35.1682338, lng:129.1295279},
+  "아르떼뮤지엄 부산": {lat:35.0870682, lng:129.076373},
+  "에그드랍 서면점": {lat:35.1557765, lng:129.0553859},
+  "올리브영 서면가야대로점": {lat:35.1579111, lng:129.0564367},
+  "움직이는 사진상점 감천문화마을": {lat:35.0987476, lng:129.009726},
+  "자갈치시장": {lat:35.0966339, lng:129.0307965},
+  "트레이더스 홀세일 클럽 서면점": {lat:35.1639096, lng:129.0525986},
+  "해운대블루라인파크": {lat:35.187583, lng:129.202405},
+  "해운족발 해운대본점": {lat:35.1637933, lng:129.1639527},
+  "서면다정약국": {lat:35.156718, lng:129.0578911},
+  "해송대게 기장본점": {lat:35.243197455404, lng:129.21459195885},
+  "부평족발거리": {lat:35.0994375, lng:129.0263125}
+};
+function naverLink(name){
+  const c = PLACE_COORDS[name];
+  if(c){
+    return "nmap://place?lat=" + c.lat + "&lng=" + c.lng + "&name=" + encodeURIComponent(name) + "&appname=com.busan.itinerary";
+  }
+  return "https://map.naver.com/p/search/" + encodeURIComponent(name);
+}
+function naverLinkWeb(name){
+  return "https://map.naver.com/p/search/" + encodeURIComponent(name);
+}
+const NAVER_PLACE_WEB_URLS = {
+  "롯데백화점 부산본점": "https://naver.me/xhnC6fk5"
+};
+function naverPlaceWebLink(name){
+  if(NAVER_PLACE_WEB_URLS[name]) return NAVER_PLACE_WEB_URLS[name];
+  const c = PLACE_COORDS[name];
+  if(c){
+    return "https://map.naver.com/?lng=" + c.lng + "&lat=" + c.lat + "&title=" + encodeURIComponent(name);
+  }
+  return naverLinkWeb(name);
+}
+function naverLinkLabel(name){
+  return PLACE_COORDS[name] ? "📱 App定位" : "🔎 Naver搜尋";
+}
+function kakaoPlaceAppLink(name){
+  const c = PLACE_COORDS[name];
+  if(!c) return "";
+  return "kakaomap://search?q=" + encodeURIComponent(name) + "&p=" + c.lat + "," + c.lng;
+}
+const COORDS = {
+  "김해공항": {lat:35.1728688, lng:128.9471783, name:"김해국제공항"},
+  "서면_호텔": {lat:35.1567037, lng:129.054073, name:"브라운도트 비지니스 서면역점"},
+  "서면역": {lat:35.1578157, lng:129.0600331, name:"서면역"},
+  "83해치서면점": {lat:35.1580029, lng:129.0611124, name:"83해치 서면점"},
+  "돼지나무서면점": {lat:35.1585, lng:129.0593, name:"돼지나무 사랑걸렸네 서면본점"},
+  "이마트문현점": {lat:35.14432, lng:129.06426, name:"이마트 문현점"},
+  "국제금융센터역": {lat:35.1457278, lng:129.0667134, name:"국제금융센터·부산은행역"},
+  "루지": {lat:35.1940567, lng:129.2186386, name:"스카이라인 루지 부산"},
+  "아울렛": {lat:35.1923070, lng:129.2125516, name:"롯데프리미엄아울렛 동부산점"},
+  "송정해안열차": {lat:35.187583, lng:129.202405, name:"해운대블루라인파크 송정정거장"},
+  "미포": {lat:35.158284, lng:129.1727672, name:"미포"},
+  "해운족발": {lat:35.1637933, lng:129.1639527, name:"해운족발 해운대본점"},
+  "기장해송대게": {lat:35.243197455404, lng:129.21459195885, name:"해송대게 기장본점"},
+  "부평족발": {lat:35.0994375, lng:129.0263125, name:"부평족발거리"},
+  "다이아몬드베이": {lat:35.1327702, lng:129.1166164, name:"다이아몬드베이"},
+  "송도케이블카": {lat:35.0763876, lng:129.0236199, name:"송도해상케이블카"},
+  "아르떼": {lat:35.0870682, lng:129.076373, name:"아르떼뮤지엄 부산"},
+  "스파랜드": {lat:35.1682338, lng:129.1295279, name:"스파랜드 신세계센텀시티점"},
+  "플립북": {lat:35.0987476, lng:129.009726, name:"움직이는 사진상점"},
+  "감천": {lat:35.0973935, lng:129.0105921, name:"감천문화마을"},
+  "자갈치": {lat:35.0966339, lng:129.0307965, name:"자갈치시장"}
+};
+function routeLinkApp(fromKey, toKey, mode){
+  const f = COORDS[fromKey], t = COORDS[toKey];
+  if(!f || !t) return "#";
+  const routeMode = mode === "walk" ? "walk" : mode === "public" ? "public" : "car";
+  return "nmap://route/" + routeMode + "?slat=" + f.lat + "&slng=" + f.lng + "&sname=" + encodeURIComponent(f.name) + "&dlat=" + t.lat + "&dlng=" + t.lng + "&dname=" + encodeURIComponent(t.name) + "&appname=com.busan.itinerary";
+}
+function routeLinkWeb(fromKey, toKey, mode){
+  const f = COORDS[fromKey], t = COORDS[toKey];
+  if(!f || !t) return "#";
+  const routeMode = mode === "walk" ? "walk" : mode === "public" ? "traffic" : "car";
+  return "https://map.kakao.com/link/by/" + routeMode + "/" + encodeURIComponent(f.name) + "," + f.lat + "," + f.lng + "/" + encodeURIComponent(t.name) + "," + t.lat + "," + t.lng;
+}
+function naverRouteWeb(fromKey, toKey, mode){
+  const customRoute = {
+    "루지>아울렛>walk": "https://map.naver.com/p/directions/14384553.047950,4190284.044705,%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8%20%EB%A3%A8%EC%A7%80%20%EB%B6%80%EC%82%B0,-,PLACE_POI/3ANqEb,2zatP9,%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%A1%AF%EB%8D%B0%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%EC%95%84%EC%9A%B8%EB%A0%9B%EB%8F%99%EB%B6%80%EC%82%B0%EC%A0%90,2033892952,PLACE_POI/-/walk?c=17.00,0,0,0,dh"
+  };
+  const customKey = fromKey + ">" + toKey + ">" + mode;
+  if(customRoute[customKey]) return customRoute[customKey];
+  const f = COORDS[fromKey], t = COORDS[toKey];
+  if(!f || !t) return "#";
+  function point(p){
+    const x = p.lng * 20037508.34 / 180;
+    const y = Math.log(Math.tan((90 + p.lat) * Math.PI / 360)) / (Math.PI / 180) * 20037508.34 / 180;
+    return x.toFixed(6) + "," + y.toFixed(6) + "," + encodeURIComponent(p.name) + ",-,PLACE_POI";
+  }
+  const routeMode = mode === "walk" ? "walk" : mode === "public" ? "transit" : "car";
+  return "https://map.naver.com/p/directions/" + point(f) + "/" + point(t) + "/-/" + routeMode;
+}
+function naverPlaceLinks(name){
+  if(navigationMode === "mobile"){
+    return `<a class="maplink" href="${naverLink(name)}">${naverLinkLabel(name)}</a>`;
+  }
+  return `<a class="maplink" href="${naverPlaceWebLink(name)}" target="_blank" rel="noopener">💻 Naver 網頁定位</a>`;
+}
+function naverRouteLinks(route){
+  if(navigationMode === "mobile"){
+    return `<a class="maplink" href="${routeLinkApp(route.from, route.to, route.mode)}">📱 Naver ${routeModeLabel(route.mode)}導航</a>`;
+  }
+  return `<a class="maplink" href="${naverRouteWeb(route.from, route.to, route.mode)}" target="_blank" rel="noopener">💻 Naver ${routeModeLabel(route.mode)}路線</a>`;
+}
+function kakaoRouteAppLink(fromKey, toKey, mode){
+  const f = COORDS[fromKey], t = COORDS[toKey];
+  if(!f || !t) return "#";
+  const routeMode = mode === "walk" ? "foot" : mode === "public" ? "publictransit" : "car";
+  return "kakaomap://route?sp=" + f.lat + "," + f.lng + "&ep=" + t.lat + "," + t.lng + "&by=" + routeMode;
+}
+function webRouteLabel(url){
+  if(!url) return "網頁路線（Kakao）";
+  if(url.indexOf("naver") !== -1) return "網頁路線（Naver）";
+  if(url.indexOf("kakao") !== -1) return "網頁路線（Kakao）";
+  return "網頁路線";
+}
+function routeModeLabel(mode){
+  return mode === "walk" ? "步行" : mode === "public" ? "大眾運輸" : "開車";
+}
+
+const TIPS = `
+  <div class="tip-section">
+    <h3>📊 VBP 48 小時使用核心邏輯</h3>
+    <ul class="tip-list">
+      <li><b>事前準備：</b>務必先下載 Visit Busan Pass App 並登入，確保隨時能出示 QR Code 換票。</li>
+      <li><b>精準開通：</b>Day 2 下午 14:50 於 Skyline Luge 刷卡換票，即正式啟用效期。</li>
+      <li><b>時效銜接：</b>效期將持續至 Day 4 下午 14:50。</li>
+      <li class="warn"><b>最後衝刺：</b>務必於 Day 4 效期屆滿前（14:40 前）刷進 Spa Land 汗蒸幕，只要在失效前進入，即可不受時效限制繼續使用設施。</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>🚕 全程交通精算（🚕計程車 / 🚇地鐵 / 🚶步行）</h3>
+    <ul class="tip-list">
+      <li><b>金海機場 → 飯店：</b>🚕 ₩15,800，32分/15km。有行李建議搭計程車，地鐵替代方案 ₩2,100×2＋走8分鐘。</li>
+      <li><b>西面 → Haesong 巨蟹：</b>🚇 飯店步行＋地鐵1號線＋東海線，約55分。時間與計程車差不多，可省下約 ₩48,000。</li>
+      <li><b>Skyline Luge → 松亭站：</b>🚕 ₩5,200，7分/2.6km。太便宜不值得等公車。</li>
+      <li><b>尾浦 → 鑽石灣遊艇：</b>🚕 ₩15,900（含過路費），28分/15km。有預約時間，不冒塞車風險。</li>
+      <li><b>鑽石灣 → 西面：</b>🚇 步行23分＋地鐵13分（₩1,600×2）。晚上不趕時間，比叫車划算。</li>
+      <li><b>西面 → 松島纜車：</b>🚕 ₩13,500，36分/12km。</li>
+      <li><b>松島 → ARTE MUSEUM：</b>🚕 ₩10,500，23分/8km。影島轉乘麻煩，搭車最省事。</li>
+      <li><b>ARTE MUSEUM → Spa Land：</b>🚕 ₩20,100（含過路費），24分/19km。</li>
+      <li><b>Spa Land → 西面：</b>🚇 地鐵2號線14站，26分（₩1,800×2）。站內直接連百貨，不塞車。</li>
+      <li><b>西面 → 甘川洞：</b>🚕 ₩12,400，32分/10km。</li>
+      <li><b>甘川洞 → 札嘎其市場：</b>🚕 ₩6,000，12分/2.7km。超便宜下坡跨區。</li>
+      <li><b>南浦洞（札嘎其/BIFF/樂天百貨/超市）：</b>🚶 步行即可，範圍集中。</li>
+      <li><b>飯店 → 金海機場：</b>🚕 ₩14,300，24分/15km。</li>
+      <li class="warn"><b>計程車總花費約 ₩145,600</b>（不含地鐵段，改搭地鐵前往機張），兩人分攤約每人 ₩72,800。此為估算值，實際仍依當天叫車 App 顯示金額為準。</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>🚕 叫車 / 計程車 實用韓文</h3>
+    <ul class="tip-list">
+      <li><b>索取收據：</b>下車付款後可以說「<b>혹시 영수증 좀 주세요 감사합니다</b>」（可以給我收據嗎，謝謝），方便回國後對帳或報帳。</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>📜 專家貼心提醒</h3>
+    <ul class="tip-list">
+      <li><b>VBP 限制：</b>釜山通行證僅包含「海岸列車（Coastal Train）」，超人氣的「天空膠囊（Sky Capsule）」需自費且建議提早數週預約。</li>
+      <li><b>Catch Table 抽號：</b>83 獬豸非常熱門，建議 18:00 準時在 App 抽號，以免現場久候。</li>
+      <li><b>預約建議：</b>海岸列車、鑽石灣遊艇在週末及傍晚時段極易客滿，請務必提前預約。</li>
+      <li><b>Olive Young 優惠：</b>務必前往「西面伽倻大路店」，並向店員出示 VBP 以確認當前滿額禮細節。</li>
+    </ul>
+  </div>
+`;
+
+const PHARMACY = `
+  <div class="tip-section">
+    <h3>💊 藥局購買清單</h3>
+    <a class="product-card" href="https://korepharm.com/products/aclean-gel-20g" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🩹</div>
+      <div class="product-info">
+        <div class="p-name">Aclean（애크린 겔）</div>
+        <div class="p-kr">粉刺、白頭專用 · 建議 20g · 🔗 korepharm.com</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://korepharm.com/products/acnon-cream" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🔴</div>
+      <div class="product-info">
+        <div class="p-name">Acnon（애크논 크림）</div>
+        <div class="p-kr">紅腫痘、發炎痘專用 · 13g / 15g · 🔗 korepharm.com</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://mirpharma.net/en/products/%EC%8A%A4%EC%B9%B4%ED%9E%90%EA%B3%A8%EB%93%9C-20g-surgery-scars" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">✨</div>
+      <div class="product-info">
+        <div class="p-name">Scar Heal Gold（스카힐골드 겔）</div>
+        <div class="p-kr">紅痘印、痘疤修復 · 建議 10g 或 20g · 🔗 mirpharma.net</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://mirpharma.net/en/products/%EB%A9%9C%EB%9D%BC%ED%86%A0%EB%8B%9D%ED%81%AC%EB%A6%BC-melatoning-cream" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🟤</div>
+      <div class="product-info">
+        <div class="p-name">Melatoning（멜라토닝 크림）</div>
+        <div class="p-kr">黑痘印、色素沉澱 · 🔗 mirpharma.net</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://mirpharma.net/en/products/rejuall" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💧</div>
+      <div class="product-info">
+        <div class="p-name">Reju-All PDRN Cream（리쥬올 PDRN 크림）</div>
+        <div class="p-kr">修復＋保濕 · 20g · 🔗 mirpharma.net</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://korepharm.com/products/antiphlamine-lotion" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💆</div>
+      <div class="product-info">
+        <div class="p-name">Antiphlamine S Lotion（안티푸라민 에스 로션）</div>
+        <div class="p-kr">肌肉酸痛，乳液型 · 官網為 300ml，你要的 100ml 建議店內確認 · 🔗 korepharm.com</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>📍 建議藥局</h3>
+    <ul class="tip-list">
+      <li><b>서면다정약국（Seomyeon Dajeong Pharmacy）</b>：西面推薦這家購買以上清單。<br><a class="maplink" href="${naverLink('서면다정약국')}" style="margin-top:6px;">${naverLinkLabel('서면다정약국')}</a> <a class="maplink" href="${naverLinkWeb('서면다정약국')}" target="_blank" rel="noopener">💻 網頁定位</a></li>
+      <li class="warn"><b>메디스퀘어약국（Medi Square Pharmacy）</b>：位於南浦洞三街，剛好在 Day 4 路線上（BIFF廣場、札嘎其市場附近），比西面更順路，不用特地跑一趟。<br>地址：釜山廣域市中區南浦洞三街 1-3<br><a class="maplink" href="https://naver.me/FsoSK8zu" target="_blank" rel="noopener" style="margin-top:6px;">📍 Naver Map</a></li>
+      <li class="warn"><b>한일사약국（Hanilsa Pharmacy）</b>：網友推薦，位於南浦洞·光復路，國際市場十字路口附近，同樣在 Day 4 路線範圍內，可以跟메디스퀘어약국一起比較看看。<br>道路名地址：釜山廣域市中區光復路 31／電話：051-245-8556（或 051-242-9954）／備註：時段會有變動，太晚去建議先電話確認。<br><a class="maplink" href="${naverLink('한일사약국')}" style="margin-top:6px;">${naverLinkLabel('한일사약국')}</a> <a class="maplink" href="${naverLinkWeb('한일사약국')}" target="_blank" rel="noopener">💻 網頁定位</a></li>
+    </ul>
+  </div>
+`;
+
+const OLIVEYOUNG = `
+  <div class="tip-section">
+    <h3>🧴 保養</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA230418238" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">✨</div>
+      <div class="product-info">
+        <div class="p-name">Biodance Collagen 面膜</div>
+        <div class="p-kr">Bio-Collagen Real Deep Mask · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA240423242" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🩹</div>
+      <div class="product-info">
+        <div class="p-name">Mediheal Madecassoside Pad（100片）</div>
+        <div class="p-kr">舒緩調理棉片 · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩23,000～26,000</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA210610734" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💧</div>
+      <div class="product-info">
+        <div class="p-name">S.NATURE Aqua Squalane Cream</div>
+        <div class="p-kr">角鯊烷保濕乳霜 · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩24,000～28,000</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>☀️ 防曬</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA220414581" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">☀️</div>
+      <div class="product-info">
+        <div class="p-name">ROUND LAB 獨島防曬乳</div>
+        <div class="p-kr">1025 Dokdo Sunscreen · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩18,000～22,000</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA230418385" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">☀️</div>
+      <div class="product-info">
+        <div class="p-name">ROUND LAB 防曬棒</div>
+        <div class="p-kr">Birch Juice Sun Stick · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩18,000～22,000</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>💄 彩妝</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260540032" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">✨</div>
+      <div class="product-info">
+        <div class="p-name">so natural FIXX 灰色定妝蜜粉</div>
+        <div class="p-kr">控油定妝噴霧 · 🔗 Olive Young 官網</div>
+        <div class="p-price">₩14,000～18,000</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA210911799" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🎨</div>
+      <div class="product-info">
+        <div class="p-name">The Saem 遮瑕</div>
+        <div class="p-kr">Cover Perfection Tip Concealer · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260136903" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💋</div>
+      <div class="product-info">
+        <div class="p-name">PERIPERA Mood Glowy Tint #15</div>
+        <div class="p-kr">選色時確認 #15 色號是否有貨 · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA210004639" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🧽</div>
+      <div class="product-info">
+        <div class="p-name">Fillimilli Cushion Pang Pang Puff</div>
+        <div class="p-kr">2P · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>🧼 清潔／護髮</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA240322771" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🧴</div>
+      <div class="product-info">
+        <div class="p-name">Banila Co Clean It Zero 卸妝霜</div>
+        <div class="p-kr">Original Cleansing Balm 100mL · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA240724668" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">💇</div>
+      <div class="product-info">
+        <div class="p-name">Lador Angel Muguet 護髮油</div>
+        <div class="p-kr">Perfumed Hair Oil（選 Angel Muguet 香調）· 🔗 Olive Young 官網</div>
+        <div class="p-price">₩18,000～22,000</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>🩹 痘痘護理</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA250430335" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🔵</div>
+      <div class="product-info">
+        <div class="p-name">Care Plus 大包裝痘痘貼</div>
+        <div class="p-kr">Scar Cover Spot Patch #Slim 112片 · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA251033910" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🔬</div>
+      <div class="product-info">
+        <div class="p-name">Acropass 微針痘痘貼</div>
+        <div class="p-kr">Blemish Care Microcone Patch 8P · 🔗 Olive Young 官網</div>
+      </div>
+    </a>
+  </div>
+  <div class="tip-section">
+    <h3>🦑 零食</h3>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260742069" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🥯</div>
+      <div class="product-info">
+        <div class="p-name">DELIGHT PROJECT Bagel Chips（베이글칩）</div>
+        <div class="p-kr">🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <ul class="tip-list">
+      <li><b>必買：갈릭버터（大蒜奶油）</b> — 鹹香、蒜香濃郁，評價最高，優先買這款</li>
+      <li><b>허니버터（蜂蜜奶油）</b> — 次選口味</li>
+    </ul>
+    <a class="product-card" href="https://global.oliveyoung.com/product/detail?prdtNo=GA260742000" target="_blank" rel="noopener" style="text-decoration:none;">
+      <div class="product-icon">🦑</div>
+      <div class="product-info">
+        <div class="p-name">DELIGHT PROJECT 魷魚糯米脆條</div>
+        <div class="p-kr">🔗 Olive Young 官網</div>
+      </div>
+    </a>
+    <ul class="tip-list">
+      <li><b>★★★★★ 원맛／기본（原味／基本鹹香）</b> — 最經典、最穩，魷魚鮮味＋糯米脆感最明顯</li>
+      <li><b>스리라차 마요（Sriracha Mayo 是拉差蛋黃醬）</b> — 微辣鹹香口味，喜歡辣的可以試試</li>
+    </ul>
+  </div>
+  <div class="tip-section">
+    <h3>📍 建議分店</h3>
+    <ul class="tip-list">
+      <li><b>Olive Young 西面伽倻大路店：</b>行程 Day 3 20:00 已排入，記得出示 VBP 確認滿額贈禮。<br><a class="maplink" href="${naverLink('올리브영 서면가야대로점')}" style="margin-top:6px;">${naverLinkLabel('올리브영 서면가야대로점')}</a> <a class="maplink" href="${naverLinkWeb('올리브영 서면가야대로점')}" target="_blank" rel="noopener">💻 網頁定位</a></li>
+    </ul>
+  </div>
+`;
+
+function speakKorean(text){
+  if(!('speechSynthesis' in window)){
+    alert('這個瀏覽器不支援語音播放，請直接把圖片給老闆看。');
+    return;
+  }
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ko-KR';
+  utter.rate = 0.85;
+  speechSynthesis.speak(utter);
+}
+
+const FRUIT = `
+  <div class="tip-section">
+    <h3>🍑 水蜜桃品種對照</h3>
+    <div class="fruit-card">
+      <img src="pictures/peach-hard-white.jpg" alt="硬白桃">
+      <div class="fruit-body">
+        <div class="fruit-info">
+          <div class="f-name">硬白桃</div>
+          <div class="f-kr">경봉(백도딱) · Brix 12.5</div>
+        </div>
+        <button class="speaker-btn" onclick="speakKorean('경봉 백도딱')">🔊</button>
+      </div>
+    </div>
+    <div class="fruit-card">
+      <img src="pictures/peach-soft-white.jpg" alt="軟白桃">
+      <div class="fruit-body">
+        <div class="fruit-info">
+          <div class="f-name">軟白桃</div>
+          <div class="f-kr">대옥계(백도물복) · Brix 14.3</div>
+        </div>
+        <button class="speaker-btn" onclick="speakKorean('대옥계 백도물복')">🔊</button>
+      </div>
+    </div>
+    <div class="fruit-card">
+      <img src="pictures/peach-soft-yellow.jpg" alt="軟黃桃">
+      <div class="fruit-body">
+        <div class="fruit-info">
+          <div class="f-name">軟黃桃</div>
+          <div class="f-kr">천황골드(황도물복)</div>
+        </div>
+        <button class="speaker-btn" onclick="speakKorean('천황골드 황도물복')">🔊</button>
+      </div>
+    </div>
+    <div class="fruit-card">
+      <img src="pictures/peach-hard-yellow.jpg" alt="硬黃桃">
+      <div class="fruit-body">
+        <div class="fruit-info">
+          <div class="f-name">硬黃桃</div>
+          <div class="f-kr">하이라이트(황도딱복) · Brix 14.5</div>
+        </div>
+        <button class="speaker-btn" onclick="speakKorean('하이라이트 황도딱복')">🔊</button>
+      </div>
+    </div>
+    <ul class="tip-list" style="margin-top:4px;">
+      <li>💡 點右邊喇叭按鈕會用韓文語音唸出品種名稱，直接放給老闆聽，或把螢幕拿給老闆看圖比對即可。</li>
+      <li>💡 「딱」（딱복）代表硬桃口感，「물」（물복）代表軟桃／水蜜桃口感，可依喜好挑選。</li>
+    </ul>
+  </div>
+`;
+
+const tabbar = document.getElementById('tabbar');
+const panel = document.getElementById('panel');
+const navModeToggle = document.getElementById('nav-mode-toggle');
+let navigationMode = window.matchMedia('(max-width: 700px)').matches ? 'mobile' : 'desktop';
+let activeKey = DATA[0].key;
+
+function updateNavModeToggle(){
+  navModeToggle.textContent = navigationMode === 'mobile'
+    ? '📱 導航：手機版 Naver App（切換電腦版）'
+    : '💻 導航：電腦版 Naver 網頁（切換手機版）';
+}
+
+navModeToggle.addEventListener('click', ()=>{
+  navigationMode = navigationMode === 'mobile' ? 'desktop' : 'mobile';
+  updateNavModeToggle();
+  renderPanel();
+});
+updateNavModeToggle();
+
+function renderTabs(){
+  tabbar.innerHTML = DATA.map(d => `
+    <div class="tab ${d.key===activeKey?'active':''}" data-key="${d.key}">
+      <div class="d-num">${d.num}</div>
+      <div class="d-date">${d.date}</div>
+      <div class="d-week">${d.week}</div>
+    </div>
+  `).join('') + `
+    <div class="tab ${activeKey==='tips'?'active':''}" data-key="tips">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">📜</div>
+      <div class="d-week">小提醒</div>
+    </div>
+    <div class="tab ${activeKey==='pharmacy'?'active':''}" data-key="pharmacy">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">💊</div>
+      <div class="d-week">藥局清單</div>
+    </div>
+    <div class="tab ${activeKey==='oliveyoung'?'active':''}" data-key="oliveyoung">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">🛍️</div>
+      <div class="d-week">OY清單</div>
+    </div>
+    <div class="tab ${activeKey==='fruit'?'active':''}" data-key="fruit">
+      <div class="d-num">EXTRA</div>
+      <div class="d-date">🍑</div>
+      <div class="d-week">水果</div>
+    </div>
+  `;
+  tabbar.querySelectorAll('.tab').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      activeKey = el.dataset.key;
+      renderTabs();
+      renderPanel();
+      el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    });
+  });
+}
+
+function renderItem(it){
+  return it.type === 'transit' ? renderTransitRow(it) : renderFullItem(it);
+}
+
+function toggleAlternative(button){
+  const item = button.closest('.item');
+  const showAlt = !item.classList.contains('show-alt');
+  item.classList.toggle('show-alt', showAlt);
+  if(item.dataset.syncAlt === 'next'){
+    const nextItem = item.nextElementSibling;
+    if(nextItem && nextItem.classList.contains('linked-alt')){
+      nextItem.classList.toggle('show-alt', showAlt);
+    }
+  }
+}
+
+function renderTransitView(it, alt=false){
+  const data = alt ? it.alt : it;
+  return `
+    <div class="view ${alt ? 'view-alt' : 'view-primary'}">
+      <div class="transit-line">
+        ${!alt && data.tag ? `<span class="transit-tag">${data.tag}</span>` : ''}
+        <span class="transit-title">${data.title}</span>
+      </div>
+      ${data.desc ? `<div class="transit-desc">${data.desc}</div>` : ''}
+      <div class="transit-links">
+        ${data.mapUrl ? `<a class="maplink" href="${data.mapUrl}" target="_blank" rel="noopener">${data.mapLabel || '📍 Naver Map'}</a>` : ''}
+        ${(!data.mapUrl && data.map && !data.route) ? naverPlaceLinks(data.map) : ''}
+        ${data.route ? naverRouteLinks(data.route) : ''}
+      </div>
+      ${data.note ? `<div class="note">${data.note}</div>` : ''}
+    </div>
+  `;
+}
+
+function renderTransitRow(it){
+  return `
+    <div class="item transit-row ${it.linkedAlt ? 'linked-alt' : ''}">
+      <div class="time-col">${it.t}</div>
+      <div class="dot-col"><div class="dot"></div></div>
+      <div class="content">
+        ${renderTransitView(it)}
+        ${it.alt ? `${renderTransitView(it, true)}${it.linkedAlt ? '' : '<button type="button" class="alt-toggle" onclick="toggleAlternative(this)"><span class="alt-toggle-primary">🔄 查看備案</span><span class="alt-toggle-alt">↩️ 改回原方案</span></button>'}` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderFullItem(it){
+  return `
+    <div class="item ${it.type}"${it.syncAlt ? ` data-sync-alt="${it.syncAlt}"` : ''}>
+      <div class="time-col">${it.t}</div>
+      <div class="dot-col"><div class="dot"></div></div>
+      <div class="content">
+        ${it.tag ? `<span class="tag">${it.tag}</span>` : ''}
+        <div class="view view-primary">
+          <div class="title">${it.title}</div>
+          ${it.desc ? `<div class="desc">${it.desc}</div>` : ''}
+          ${it.mapUrl ? `<a class="maplink" href="${it.mapUrl}" target="_blank" rel="noopener">${it.mapLabel || '📍 Naver Map'}</a>` : ''}
+          ${(!it.mapUrl && it.map && !it.route) ? naverPlaceLinks(it.map) : ''}
+          ${it.website ? `<a class="maplink" href="${it.website}" target="_blank" rel="noopener">🌐 官網</a>` : ''}
+          ${it.booking ? `<a class="maplink booking" href="${it.booking}" target="_blank" rel="noopener">📲 Catch Table 訂位</a>` : ''}
+          ${it.route ? naverRouteLinks(it.route) : ''}
+          ${it.note ? `<div class="note">${it.note}</div>` : ''}
+        </div>
+        ${it.alt ? `
+        <div class="view view-alt">
+          <div class="title">🔄 備案：${it.alt.title}</div>
+          ${it.alt.desc ? `<div class="desc">${it.alt.desc}</div>` : ''}
+          ${it.alt.map ? naverPlaceLinks(it.alt.map) : ''}
+          ${it.alt.booking ? `<a class="maplink booking" href="${it.alt.booking}" target="_blank" rel="noopener">📲 Catch Table 訂位</a>` : ''}
+          ${it.alt.note ? `<div class="note">${it.alt.note}</div>` : ''}
+        </div>
+        <button type="button" class="alt-toggle" onclick="toggleAlternative(this)">
+          <span class="alt-toggle-primary">🔄 查看備案</span>
+          <span class="alt-toggle-alt">↩️ 改回原方案</span>
+        </button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderPanel(){
+  if(activeKey === 'tips'){
+    panel.innerHTML = TIPS;
+    return;
+  }
+  if(activeKey === 'pharmacy'){
+    panel.innerHTML = PHARMACY;
+    return;
+  }
+  if(activeKey === 'oliveyoung'){
+    panel.innerHTML = OLIVEYOUNG;
+    return;
+  }
+  if(activeKey === 'fruit'){
+    panel.innerHTML = FRUIT;
+    return;
+  }
+  const day = DATA.find(d=>d.key===activeKey);
+  panel.innerHTML = `
+    <div class="day-heading">
+      <div class="big-num">${day.num.split(' ')[1]}</div>
+      <div class="headline">
+        <span class="date-line">${day.date}（${day.week}）</span>
+        ${day.title}
+      </div>
+    </div>
+    <div class="timeline">
+      ${day.items.map(it => renderItem(it)).join('')}
+    </div>
+  `;
+}
+
+renderTabs();
+renderPanel();
+</script>
+</body>
+</html>
